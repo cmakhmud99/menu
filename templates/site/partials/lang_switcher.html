@@ -12,7 +12,7 @@
       {% csrf_token %}
       <input type="hidden" name="language" value="{{ lang_code }}">
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button type="submit" class="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-sm transition {% if cur == lang_code %}bg-brand-50 font-semibold text-brand-700{% else %}text-slate-700 hover:bg-slate-50{% endif %}">
+      <button type="submit" class="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-sm transition {% if cur == lang_code %}bg-brand-50 font-semibold text-brand-700{% else %}text-ink-700 hover:bg-cream-100{% endif %}">
         <span class="text-base leading-none">
           {% if lang_code == 'az' %}🇦🇿{% elif lang_code == 'en' %}🇬🇧{% else %}🇷🇺{% endif %}
         </span>

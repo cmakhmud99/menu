@@ -17,6 +17,8 @@
               400: '#20A39E', 500: '#20A39E', 600: '#167D83', 700: '#116158',
               800: '#0d4a45', 900: '#172A2B',
             },
+            ink: { 900: '#172A2B', 800: '#203435', 700: '#31474a', 600: '#4a5c5e', 500: '#788687', 400: '#9aa5a4' },
+            cream: { 50: '#F7F9F8', 100: '#eef3f1', 200: '#E7ECEB', 300: '#d8e0de' },
           },
         },
       },
@@ -29,7 +31,7 @@
   </style>
   {% block extra_head %}{% endblock %}
 </head>
-<body class="h-full bg-slate-100 font-sans text-slate-800 antialiased">
+<body class="h-full bg-cream-50 font-sans text-ink-800 antialiased">
   {% include "partials/messages.html" %}
   {% block body %}{% block content %}{% endblock %}{% endblock %}
   {% block scripts %}{% endblock %}
