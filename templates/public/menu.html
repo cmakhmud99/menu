@@ -1,0 +1,352 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#172A2B">
+  <title>{{ r_name }} — Menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: { 900: '#172A2B', 800: '#203435', 700: '#31474a', 600: '#4a5c5e', 500: '#788687', 400: '#9aa5a4' },
+            cream: { 50: '#F7F9F8', 100: '#eef3f1', 200: '#E7ECEB' },
+            gold: { 300: '#4fb3ad', 400: '#20A39E', 500: '#167D83', 600: '#116158' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 132px; }
+    body { -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-mask { -webkit-mask-image: linear-gradient(to right, black 85%, transparent); mask-image: linear-gradient(to right, black 85%, transparent); }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .rise { animation: rise .5s cubic-bezier(.22,.61,.36,1) both; }
+    .rise-1 { animation-delay: .05s; } .rise-2 { animation-delay: .12s; } .rise-3 { animation-delay: .2s; }
+    .dish-card { transition: transform .3s cubic-bezier(.22,.61,.36,1); }
+    .dish-card:active { transform: scale(.985); }
+    @media (hover:hover) {
+      .dish-card:hover .dish-img { transform: scale(1.05); }
+      .dish-card:hover { box-shadow: 0 20px 40px -18px rgb(28 25 23 / .28); }
+    }
+    .dish-img { transition: transform .6s cubic-bezier(.22,.61,.36,1); }
+    dialog::backdrop { background: rgb(12 10 9 / .72); backdrop-filter: blur(6px); }
+    #dishModal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; }
+    #dishModal[open] { animation: sheet-in .38s cubic-bezier(.22,.61,.36,1); }
+    @keyframes sheet-in {
+      from { opacity: 0; transform: translate(-50%, calc(-50% + 28px)) scale(.985); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    .skel { position: relative; overflow: hidden; background: #e7ebeb; }
+    .skel::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+    .leaf-divider::before, .leaf-divider::after { content: ''; display: inline-block; width: 28px; height: 1px; background: #20A39E; vertical-align: middle; }
+  </style>
+</head>
+<body class="min-h-full bg-cream-50 font-sans text-ink-800 antialiased">
+
+  <!-- ===== Hero: restaurant identity ===== -->
+  <header class="relative">
+    <div class="absolute inset-0 overflow-hidden">
+      {% if restaurant.logo %}
+        <img src="{{ restaurant.logo.url }}" alt="" aria-hidden="true" class="h-full w-full object-cover" style="filter: blur(28px) brightness(.5) saturate(1.1); transform: scale(1.15);">
+      {% endif %}
+      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgb(23 42 43 / .45) 0%, rgb(23 42 43 / .55) 45%, #F7F9F8 100%);"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-2xl px-5 pb-10 pt-16 text-center">
+      <div class="rise">
+        {% if restaurant.logo %}
+        <img src="{{ restaurant.logo.url }}" alt="{{ r_name }}" class="mx-auto h-24 w-24 rounded-3xl object-cover shadow-xl ring-1 ring-white/40">
+        {% else %}
+        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-white/10 text-4xl font-semibold text-white shadow-xl ring-1 ring-white/30 backdrop-blur-md" style="font-family: Fraunces, serif;">{{ r_name|slice:":1"|upper }}</div>
+        {% endif %}
+      </div>
+
+      <h1 class="rise rise-1 mt-5 text-4xl leading-tight text-white" style="font-family: Fraunces, serif; font-weight: 500; text-shadow: 0 2px 24px rgb(0 0 0 / .35);">{{ r_name }}</h1>
+
+      {% if restaurant.description %}
+      <p class="rise rise-2 mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/85" style="text-shadow: 0 1px 12px rgb(0 0 0 / .3);">{{ restaurant.description }}</p>
+      {% endif %}
+
+      <p class="rise rise-2 mt-5 text-xs font-medium uppercase tracking-[0.25em] text-gold-400 leaf-divider" style="letter-spacing:.25em;">Our Menu</p>
+
+      {% if restaurant.address or restaurant.phone or restaurant.email %}
+      <div class="rise rise-3 mx-auto mt-7 max-w-md space-y-2.5 rounded-2xl bg-white/10 px-5 py-4 text-left text-[13px] leading-relaxed text-white/90 ring-1 ring-white/15 backdrop-blur-md">
+        {% if restaurant.address %}
+        <a href="{{ maps_url }}" target="_blank" rel="noopener" class="flex items-start gap-3 transition hover:text-white">
+          <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>{{ restaurant.address }}</span>
+        </a>
+        {% endif %}
+        {% if restaurant.phone %}
+        <a href="tel:{{ restaurant.phone }}" class="flex items-center gap-3 transition hover:text-white">
+          <svg class="h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>{{ restaurant.phone }}</span>
+        </a>
+        {% endif %}
+        {% if restaurant.email %}
+        <a href="mailto:{{ restaurant.email }}" class="flex items-center gap-3 transition hover:text-white">
+          <svg class="h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>{{ restaurant.email }}</span>
+        </a>
+        {% endif %}
+        {% if restaurant.opening_hours %}
+        <div class="flex items-start gap-3">
+          <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div><span class="block text-[11px] font-semibold uppercase tracking-wider text-white/60">{% trans "Opening Hours" %}</span>{{ restaurant.opening_hours }}</div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if restaurant.instagram_url or restaurant.facebook_url or restaurant.whatsapp_number %}
+      <div class="rise rise-3 mt-5 flex items-center justify-center gap-3">
+        {% if restaurant.instagram_url %}
+        <a href="{{ restaurant.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur-md text-white/90 transition hover:bg-white hover:text-ink-900">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.77 1.7 4.92 4.92.06 1.27.07 1.65.07 4.86s-.01 3.6-.07 4.86c-.15 3.23-1.66 4.77-4.92 4.92-1.3.06-1.7.07-4.9.07s-3.6-.01-4.9-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.1 15.6 2.1 15.2 2.1 12s0-3.6.07-4.86C2.32 3.9 3.84 2.36 7.1 2.27 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.4-10.5a1.44 1.44 0 100 2.9 1.44 1.44 0 000-2.9z"/></svg>
+        </a>
+        {% endif %}
+        {% if restaurant.facebook_url %}
+        <a href="{{ restaurant.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur-md text-white/90 transition hover:bg-white hover:text-ink-900">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16.5V5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H8v3h2.3v7h3.2z"/></svg>
+        </a>
+        {% endif %}
+        {% if restaurant.whatsapp_number %}
+        <a href="https://wa.me/{{ restaurant.whatsapp_number|cut:'+'|cut:' '|cut:'-'|cut:'('|cut:')' }}" target="_blank" rel="noopener" aria-label="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur-md text-white/90 transition hover:bg-white hover:text-ink-900">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4 0-.5.2-.8l.4-.5c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.4 3.6 1.2 2.6 3.4 4.7 6.1 5.7 1.9.8 2.9.8 3.6.5.6-.2 1.2-.9 1.4-1.5.2-.6.2-1.1.1-1.2l-1.9-.7z"/></svg>
+        </a>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% if restaurant.address %}
+      <a href="{{ maps_url }}" target="_blank" rel="noopener" class="rise rise-3 mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink-900 shadow-lg transition hover:bg-cream-100">
+        <svg class="h-4 w-4 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        {% trans "Show on Map" %}
+      </a>
+      {% endif %}
+
+  <!-- ===== Sticky category navigation ===== -->
+  <nav id="catnav" class="sticky top-0 z-30 border-b border-cream-200 bg-cream-50/95 shadow-[0_1px_2px_rgb(23_42_43_/.05)] backdrop-blur-md">
+    <div class="mx-auto max-w-2xl px-4">
+      <div class="flex items-center gap-2 pt-3">
+        <div class="relative flex-1">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="menuSearch" type="search" placeholder="{% trans 'Search dishes…' %}" class="w-full rounded-full border border-cream-200 bg-white py-2.5 pl-10 pr-4 text-sm text-ink-800 placeholder-ink-400 outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20">
+        </div>
+        <div class="flex-shrink-0 text-ink-800" style="color:#172A2B;">
+          {% include "site/partials/lang_switcher.html" %}
+        </div>
+      </div>
+      <div class="flex items-center">
+        <div id="catscroll" class="no-scrollbar flex flex-1 gap-2 overflow-x-auto py-3">
+          {% if categories %}
+          <button data-cat="all" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if not active_category %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{% trans "All" %}</button>
+          {% for category in categories %}
+          <button data-cat="{{ category.pk }}" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if active_category == category.pk|stringformat:'s' %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{{ category.display_name }}</button>
+          {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main class="mx-auto max-w-2xl px-4 pb-20">
+    {% if categories %}
+
+      {% if not active_category %}
+        {% for category in categories %}
+          {% if category.items.all %}
+          <section id="cat-{{ category.pk }}" data-section="{{ category.pk }}" class="cat-section scroll-mt-24 pt-9">
+            <div class="mb-5 text-center">
+              <h2 class="text-2xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;">{{ category.display_name }}</h2>
+              <div class="mx-auto mt-2.5 h-px w-10 bg-gold-400"></div>
+            </div>
+            <div class="space-y-4">
+              {% for item in category.items.all %}
+                {% if item.is_available %}
+                  {% include "public/partials/dish_card.html" with item=item %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          </section>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <section class="pt-9">
+          <div class="space-y-4">
+            {% for item in items %}
+              {% if item.is_available %}
+                {% include "public/partials/dish_card.html" with item=item %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+    {% else %}
+      <!-- Empty state -->
+      <div class="rise flex flex-col items-center px-6 py-20 text-center">
+        <svg class="h-16 w-16 text-cream-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v7a6 6 0 006 6 6 6 0 006-6V3M6 3h12M6 21h12M12 16v5"/></svg>
+        <h2 class="mt-6 text-xl text-ink-900" style="font-family: Fraunces, serif;">{% trans "Menu coming soon" %}</h2>
+        <p class="mt-2 max-w-xs text-sm leading-relaxed text-ink-500">{% trans "The kitchen is putting the finishing touches on this menu. Please check back shortly." %}</p>
+      </div>
+    {% endif %}
+    <!-- Search no-results state -->
+    <div id="noResults" class="hidden flex-col items-center px-6 py-16 text-center">
+      <svg class="h-12 w-12 text-cream-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <p class="mt-4 text-sm text-ink-500">{% trans "No dishes match your search." %}</p>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-cream-200 bg-white/60 py-8 text-center">
+    <p class="text-sm text-ink-900" style="font-family: Fraunces, serif;">{{ r_name }}</p>
+    {% if restaurant.phone %}<p class="mt-1 text-xs text-ink-400">{{ restaurant.phone }}</p>{% endif %}
+    <p class="mt-3 text-[10px] uppercase tracking-[0.2em] text-ink-400">{% trans "Digital Menu" %}</p>
+  </footer>
+
+  <!-- ===== Product detail modal ===== -->
+  <dialog id="dishModal" class="w-[calc(100%-2rem)] max-w-lg overflow-visible rounded-3xl bg-cream-50 p-0 shadow-2xl outline-none">
+    <div class="relative max-h-[85vh] overflow-y-auto overscroll-contain rounded-3xl">
+      <button id="dishClose" aria-label="Close" class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ink-900/50 text-white backdrop-blur-sm transition hover:bg-ink-900/70">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <img id="dishImg" alt="" class="hidden aspect-[4/3] w-full object-cover">
+      <div class="p-6">
+        <div id="dishSkelTags" class="hidden gap-2"><span class="skel h-6 w-20 rounded-full"></span></div>
+        <span id="dishCat" class="hidden rounded-full bg-cream-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-600"></span>
+        <h3 id="dishName" class="mt-3 text-2xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;"></h3>
+        <p id="dishDesc" class="mt-3 text-[15px] leading-relaxed text-ink-600"></p>
+        <div class="mt-5 flex items-baseline justify-between border-t border-cream-200 pt-4">
+          <span class="text-xs font-medium uppercase tracking-widest text-ink-400">{% trans "Price" %}</span>
+          <span id="dishPrice" class="text-2xl font-semibold text-gold-600" style="font-family: Fraunces, serif;"></span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Scroll-to-top button ===== -->
+  <button id="toTop" aria-label="Back to top" class="fixed bottom-5 right-4 z-30 flex h-11 w-11 translate-y-20 items-center justify-center rounded-full bg-ink-900 text-cream-50 opacity-0 shadow-lg transition-all duration-300" style="transition-property: transform, opacity;">
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.cat-section'));
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
+      var scroller = document.getElementById('catscroll');
+      var toTop = document.getElementById('toTop');
+
+      function setActive(id) {
+        btns.forEach(function (b) {
+          var on = b.dataset.cat === id;
+          b.classList.toggle('bg-ink-900', on);
+          b.classList.toggle('text-cream-50', on);
+          b.classList.toggle('shadow-sm', on);
+          b.classList.toggle('bg-cream-100', !on);
+          b.classList.toggle('text-ink-600', !on);
+          if (on) {
+            var bRect = b.getBoundingClientRect();
+            var sRect = scroller.getBoundingClientRect();
+            scroller.scrollTo({ left: scroller.scrollLeft + (bRect.left + bRect.width / 2) - (sRect.left + sRect.width / 2), behavior: 'smooth' });
+          }
+        });
+      }
+
+      function updateActive() {
+        if (!sections.length) return;
+        var current = 'all';
+        var navH = document.getElementById('catnav').offsetHeight + 90;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= navH) current = sections[i].dataset.section;
+        }
+        setActive(current);
+        var show = window.scrollY > 500;
+        toTop.style.opacity = show ? '1' : '0';
+        toTop.style.transform = show ? 'translateY(0)' : 'translateY(20px)';
+        toTop.style.pointerEvents = show ? 'auto' : 'none';
+      }
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(function () { updateActive(); ticking = false; }); ticking = true; }
+      }, { passive: true });
+      updateActive();
+
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.dataset.cat;
+          if (id === 'all') { window.scrollTo({ top: 0, behavior: 'smooth' }); setActive('all'); }
+          else {
+            var el = document.getElementById('cat-' + id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      // Product detail modal
+      var modal = document.getElementById('dishModal');
+      var fmt = function (raw) {
+        var n = parseFloat(raw);
+        return isNaN(n) ? raw : n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+      document.querySelectorAll('[data-dish]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var d = JSON.parse(card.dataset.dish);
+          var img = document.getElementById('dishImg');
+          if (d.img) { img.src = d.img; img.alt = d.name; img.classList.remove('hidden'); }
+          else { img.classList.add('hidden'); img.removeAttribute('src'); }
+          document.getElementById('dishCat').textContent = d.cat || '';
+          document.getElementById('dishCat').classList.toggle('hidden', !d.cat);
+          document.getElementById('dishName').textContent = d.name;
+          var desc = document.getElementById('dishDesc');
+          desc.textContent = d.desc || '';
+          desc.classList.toggle('hidden', !d.desc);
+          document.getElementById('dishPrice').textContent = d.price;
+          if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+        });
+      });
+      document.getElementById('dishClose').addEventListener('click', function () { modal.close(); });
+      modal.addEventListener('click', function (e) { var r = modal.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close(); });
+
+      // Live search across dish cards
+      var search = document.getElementById('menuSearch');
+      if (search) {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('[data-dish]'));
+        var noResults = document.getElementById('noResults');
+        search.addEventListener('input', function () {
+          var q = search.value.trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (card) {
+            var d = card.dataset.dish.toLowerCase();
+            var catSection = card.closest('.cat-section');
+            var match = !q || d.indexOf(q) !== -1;
+            card.classList.toggle('hidden', !match);
+            if (match) visible++;
+          });
+          sections.forEach(function (sec) {
+            var any = sec.querySelectorAll('[data-dish]:not(.hidden)').length > 0;
+            sec.classList.toggle('hidden', q && !any);
+          });
+          if (noResults) noResults.classList.toggle('hidden', visible > 0);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

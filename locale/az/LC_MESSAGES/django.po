@@ -1,0 +1,788 @@
+# Azerbaijani translations for QR Menu SaaS.
+msgid ""
+msgstr ""
+"Project-Id-Version: QR Menu SaaS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 11:19+0000\n"
+"Language: az\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: accounts/views.py:21
+msgid "Welcome back!"
+msgstr "Yenidən xoş gəldiniz!"
+
+#: accounts/views.py:30
+msgid "You have been logged out."
+msgstr "Sistemdən çıxdınız."
+
+#: dashboard/owner_views.py:51
+msgid "Restaurant settings saved."
+msgstr "Restoran parametrləri yadda saxlanıldı."
+
+#: dashboard/owner_views.py:74
+#, python-format
+msgid "Category '%(name)s' added."
+msgstr "'%(name)s' kateqoriyası əlavə olundu."
+
+#: dashboard/owner_views.py:86
+#, fuzzy
+#| msgid "Category"
+msgid "Category updated."
+msgstr "Kateqoriya"
+
+#: dashboard/owner_views.py:98
+#, python-format
+msgid "Category is now %(state)s."
+msgstr "Kateqoriya indi %(state)s."
+
+#: dashboard/owner_views.py:98 dashboard/views.py:114 dashboard/views.py:199
+#, fuzzy
+#| msgid "Inactive"
+msgid "active"
+msgstr "Aktiv deyil"
+
+#: dashboard/owner_views.py:98 dashboard/views.py:114 dashboard/views.py:199
+#, fuzzy
+#| msgid "Inactive"
+msgid "inactive"
+msgstr "Aktiv deyil"
+
+#: dashboard/owner_views.py:127
+#, python-format
+msgid "Category '%(name)s' deleted."
+msgstr "'%(name)s' kateqoriyası silindi."
+
+#: dashboard/owner_views.py:167
+#, python-format
+msgid "Product '%(name)s' added."
+msgstr "'%(name)s' məhsulu əlavə olundu."
+
+#: dashboard/owner_views.py:181
+#, fuzzy
+#| msgid "Product"
+msgid "Product updated."
+msgstr "Məhsul"
+
+#: dashboard/owner_views.py:183 dashboard/views.py:105
+#, python-format
+msgid "Edit: %(name)s"
+msgstr "Redaktə: %(name)s"
+
+#: dashboard/owner_views.py:193
+#, python-format
+msgid "'%(name)s' is now %(state)s."
+msgstr "'%(name)s' indi %(state)s."
+
+#: dashboard/owner_views.py:193
+#, fuzzy
+#| msgid "Unavailable"
+msgid "available"
+msgstr "Mövcud deyil"
+
+#: dashboard/owner_views.py:193
+#, fuzzy
+#| msgid "Unavailable"
+msgid "unavailable"
+msgstr "Mövcud deyil"
+
+#: dashboard/owner_views.py:222
+#, python-format
+msgid "Product '%(name)s' deleted."
+msgstr "'%(name)s' məhsulu silindi."
+
+#: dashboard/views.py:77
+#, python-format
+msgid "Restaurant '%(name)s' created."
+msgstr "'%(name)s' restoranı yaradıldı."
+
+#: dashboard/views.py:79
+#, fuzzy
+#| msgid "Restaurants"
+msgid "Create Restaurant"
+msgstr "Restoranlar"
+
+#: dashboard/views.py:103
+#, fuzzy
+#| msgid "Restaurant settings saved."
+msgid "Restaurant updated."
+msgstr "Restoran parametrləri yadda saxlanıldı."
+
+#: dashboard/views.py:114
+#, python-format
+msgid "Restaurant '%(name)s' is now %(state)s."
+msgstr "'%(name)s' restoranı indi %(state)s."
+
+#: dashboard/views.py:126
+msgid "Invalid payment status."
+msgstr "Yanlış ödəniş statusu."
+
+#: dashboard/views.py:132
+msgid "Payment status updated."
+msgstr "Ödəniş statusu yeniləndi."
+
+#: dashboard/views.py:142
+#, python-format
+msgid "Restaurant '%(name)s' deleted."
+msgstr "'%(name)s' restoranı silindi."
+
+#: dashboard/views.py:168
+#, python-format
+msgid "Owner '%(name)s' created and assigned to '%(restaurant)s'."
+msgstr "'%(name)s' sahibi yaradıldı və '%(restaurant)s' restoranına təyin edildi."
+
+#: dashboard/views.py:170
+#, fuzzy
+#| msgid "Create"
+msgid "Create Owner"
+msgstr "Yarat"
+
+#: dashboard/views.py:188
+msgid "Owner updated."
+msgstr "Sahib yeniləndi."
+
+#: dashboard/views.py:190
+#, python-format
+msgid "Edit Owner: %(name)s"
+msgstr "Sahibi redaktə et: %(name)s"
+
+#: dashboard/views.py:199
+#, python-format
+msgid "Owner '%(name)s' is now %(state)s."
+msgstr "'%(name)s' sahibi indi %(state)s."
+
+#: dashboard/views.py:213
+#, python-format
+msgid "Password reset for '%(name)s'."
+msgstr "'%(name)s' üçün şifrə sıfırlandı."
+
+#: qrmenu_project/settings.py:97
+msgid "Azərbaycan"
+msgstr "Azərbaycan"
+
+#: qrmenu_project/settings.py:98
+msgid "English"
+msgstr "İngilis"
+
+#: qrmenu_project/settings.py:99
+msgid "Русский"
+msgstr "Rus"
+
+#: templates/dashboard/admin_nav.html:6 templates/dashboard/home.html:4
+#: templates/owner/dashboard.html:4 templates/owner/owner_nav.html:6
+msgid "Dashboard"
+msgstr "İdarə paneli"
+
+#: templates/dashboard/admin_nav.html:10
+#: templates/dashboard/restaurants/list.html:4
+msgid "Restaurants"
+msgstr "Restoranlar"
+
+#: templates/dashboard/admin_nav.html:14
+msgid "Owners"
+msgstr "Sahiblər"
+
+#: templates/dashboard/admin_nav.html:18 templates/owner/owner_nav.html:32
+#: templates/registration/password_change_form.html:8
+msgid "Change Password"
+msgstr "Şifrəni dəyiş"
+
+#: templates/dashboard/home.html:6 templates/dashboard/restaurants/list.html:6
+#: templates/dashboard/restaurants/list.html:71
+msgid "Add Restaurant"
+msgstr "Restoran əlavə et"
+
+#: templates/dashboard/home.html:20
+msgid "Recently added restaurants"
+msgstr "Son əlavə olunan restoranlar"
+
+#: templates/dashboard/home.html:21
+msgid "View all"
+msgstr "Hamısına bax"
+
+#: templates/dashboard/home.html:36 templates/dashboard/owners/list.html:14
+#: templates/dashboard/owners/list.html:42
+#: templates/dashboard/restaurants/detail.html:65
+#: templates/dashboard/restaurants/list.html:14
+#: templates/dashboard/restaurants/list.html:58
+#: templates/owner/categories/list.html:26
+msgid "Active"
+msgstr "Aktiv"
+
+#: templates/dashboard/home.html:36 templates/dashboard/owners/list.html:15
+#: templates/dashboard/owners/list.html:42
+#: templates/dashboard/restaurants/detail.html:41
+#: templates/dashboard/restaurants/detail.html:65
+#: templates/dashboard/restaurants/list.html:15
+#: templates/dashboard/restaurants/list.html:58
+#: templates/owner/categories/list.html:26
+msgid "Inactive"
+msgstr "Aktiv deyil"
+
+#: templates/dashboard/home.html:46
+#: templates/dashboard/restaurants/detail.html:97
+msgid "Create"
+msgstr "Yarat"
+
+#: templates/dashboard/owners/form.html:23
+#: templates/dashboard/restaurants/form.html:22
+#: templates/owner/categories/form.html:18 templates/owner/items/form.html:19
+msgid "Save"
+msgstr "Yadda saxla"
+
+#: templates/dashboard/owners/form.html:24
+#: templates/dashboard/restaurants/form.html:23
+#: templates/owner/categories/form.html:19 templates/owner/items/form.html:20
+#: templates/registration/password_change_form.html:21
+msgid "Cancel"
+msgstr "Ləğv et"
+
+#: templates/dashboard/owners/list.html:4
+msgid "Restaurant Owners"
+msgstr "Restoran sahibləri"
+
+#: templates/dashboard/owners/list.html:6
+#: templates/dashboard/owners/list.html:56
+#, fuzzy
+#| msgid "Owner"
+msgid "Add Owner"
+msgstr "Sahib"
+
+#: templates/dashboard/owners/list.html:11
+#, fuzzy
+#| msgid "Search by name, slug or email…"
+msgid "Search by username, email or restaurant…"
+msgstr "Ad, slug və ya e-poçt üzrə axtar…"
+
+#: templates/dashboard/owners/list.html:13
+#, fuzzy
+#| msgid "Owners"
+msgid "All owners"
+msgstr "Sahiblər"
+
+#: templates/dashboard/owners/list.html:17
+#: templates/dashboard/restaurants/list.html:23
+#: templates/owner/items/list.html:23
+msgid "Filter"
+msgstr "Filtr"
+
+#: templates/dashboard/owners/list.html:18
+#: templates/dashboard/restaurants/list.html:24
+#: templates/owner/items/list.html:24
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: templates/dashboard/owners/list.html:26
+#: templates/dashboard/restaurants/list.html:33
+msgid "Owner"
+msgstr "Sahib"
+
+#: templates/dashboard/owners/list.html:27
+#: templates/dashboard/restaurants/list.html:32
+#, fuzzy
+#| msgid "Restaurants"
+msgid "Restaurant"
+msgstr "Restoranlar"
+
+#: templates/dashboard/owners/list.html:28
+#: templates/dashboard/restaurants/list.html:36
+msgid "Status"
+msgstr "Status"
+
+#: templates/dashboard/owners/list.html:29
+#, fuzzy
+#| msgid "Create"
+msgid "Created"
+msgstr "Yarat"
+
+#: templates/dashboard/owners/list.html:30
+#: templates/dashboard/restaurants/list.html:37
+#: templates/owner/items/list.html:36
+msgid "Actions"
+msgstr "Əməliyyatlar"
+
+#: templates/dashboard/owners/list.html:46
+#: templates/dashboard/restaurants/detail.html:8
+#: templates/dashboard/restaurants/list.html:61
+#: templates/owner/categories/list.html:27 templates/owner/items/list.html:62
+msgid "Edit"
+msgstr "Redaktə et"
+
+#: templates/dashboard/owners/list.html:55
+msgid "No owners found."
+msgstr "Sahib tapılmadı."
+
+#: templates/dashboard/restaurants/detail.html:25
+#: templates/owner/dashboard.html:71
+msgid "Phone"
+msgstr "Telefon"
+
+#: templates/dashboard/restaurants/detail.html:26
+#: templates/owner/dashboard.html:72
+msgid "Email"
+msgstr "E-poçt"
+
+#: templates/dashboard/restaurants/detail.html:27
+msgid "Slug"
+msgstr "Slug"
+
+#: templates/dashboard/restaurants/detail.html:34
+#: templates/owner/categories/list.html:4 templates/owner/dashboard.html:14
+#: templates/owner/owner_nav.html:14
+msgid "Categories"
+msgstr "Kateqoriyalar"
+
+#: templates/dashboard/restaurants/detail.html:34
+#: templates/owner/dashboard.html:15 templates/owner/items/list.html:4
+#: templates/owner/owner_nav.html:18
+msgid "Products"
+msgstr "Məhsullar"
+
+#: templates/dashboard/restaurants/detail.html:103
+#: templates/owner/categories/list.html:29 templates/owner/items/list.html:64
+msgid "Delete"
+msgstr "Sil"
+
+#: templates/dashboard/restaurants/list.html:11
+msgid "Search by name, slug or email…"
+msgstr "Ad, slug və ya e-poçt üzrə axtar…"
+
+#: templates/dashboard/restaurants/list.html:13
+msgid "All statuses"
+msgstr "Bütün statuslar"
+
+#: templates/dashboard/restaurants/list.html:18
+#, fuzzy
+#| msgid "Invalid payment status."
+msgid "All payment states"
+msgstr "Yanlış ödəniş statusu."
+
+#: templates/dashboard/restaurants/list.html:34
+msgid "Menu items"
+msgstr "Menyu məhsulları"
+
+#: templates/dashboard/restaurants/list.html:35
+msgid "Payment"
+msgstr "Ödəniş"
+
+#: templates/dashboard/restaurants/list.html:70
+#, fuzzy
+#| msgid "No dishes match your search."
+msgid "No restaurants match your filters."
+msgstr "Axtarışınıza uyğun yemək tapılmadı."
+
+#: templates/dashboard/shell.html:20
+#, fuzzy
+#| msgid "per month"
+msgid "Super Admin"
+msgstr "ayda"
+
+#: templates/dashboard/shell.html:20
+#, fuzzy
+#| msgid "Restaurant Owners"
+msgid "Restaurant Owner"
+msgstr "Restoran sahibləri"
+
+#: templates/dashboard/shell.html:22
+msgid "Sign out"
+msgstr "Çıxış"
+
+#: templates/owner/categories/list.html:6
+#: templates/owner/categories/list.html:37
+#, fuzzy
+#| msgid "Category"
+msgid "Add Category"
+msgstr "Kateqoriya"
+
+#: templates/owner/categories/list.html:28
+#, fuzzy
+#| msgid "Inactive"
+msgid "Deactivate"
+msgstr "Aktiv deyil"
+
+#: templates/owner/categories/list.html:28
+#, fuzzy
+#| msgid "Active"
+msgid "Activate"
+msgstr "Aktiv"
+
+#: templates/owner/categories/list.html:36
+#, fuzzy
+#| msgid "Categories"
+msgid "No categories yet."
+msgstr "Kateqoriyalar"
+
+#: templates/owner/dashboard.html:16 templates/owner/dashboard.html:47
+#: templates/owner/items/list.html:20 templates/owner/items/list.html:58
+msgid "Available"
+msgstr "Mövcuddur"
+
+#: templates/owner/dashboard.html:17 templates/owner/dashboard.html:47
+#: templates/owner/items/list.html:21 templates/owner/items/list.html:58
+msgid "Unavailable"
+msgstr "Mövcud deyil"
+
+#: templates/owner/dashboard.html:22
+msgid "Quick actions"
+msgstr "Sürətli əməliyyatlar"
+
+#: templates/owner/dashboard.html:25 templates/owner/items/list.html:33
+msgid "Category"
+msgstr "Kateqoriya"
+
+#: templates/owner/dashboard.html:26 templates/owner/items/list.html:32
+msgid "Product"
+msgstr "Məhsul"
+
+#: templates/owner/dashboard.html:27 templates/owner/owner_nav.html:22
+#: templates/owner/qr.html:4
+msgid "QR Code"
+msgstr "QR kod"
+
+#: templates/owner/items/list.html:6 templates/owner/items/list.html:75
+#, fuzzy
+#| msgid "Product"
+msgid "Add Product"
+msgstr "Məhsul"
+
+#: templates/owner/items/list.html:11
+#, fuzzy
+#| msgid "Search dishes…"
+msgid "Search products…"
+msgstr "Yemək axtar…"
+
+#: templates/owner/items/list.html:13
+#, fuzzy
+#| msgid "Categories"
+msgid "All categories"
+msgstr "Kateqoriyalar"
+
+#: templates/owner/items/list.html:19 templates/public/menu.html:158
+msgid "All"
+msgstr "Hamısı"
+
+#: templates/owner/items/list.html:34 templates/public/menu.html:235
+msgid "Price"
+msgstr "Qiymət"
+
+#: templates/owner/items/list.html:35
+msgid "Availability"
+msgstr "Mövcudluq"
+
+#: templates/owner/items/list.html:63
+#, fuzzy
+#| msgid "Unavailable"
+msgid "Mark unavailable"
+msgstr "Mövcud deyil"
+
+#: templates/owner/items/list.html:63
+#, fuzzy
+#| msgid "Unavailable"
+msgid "Mark available"
+msgstr "Mövcud deyil"
+
+#: templates/owner/items/list.html:74
+#, fuzzy
+#| msgid "No dishes match your search."
+msgid "No products match your filters."
+msgstr "Axtarışınıza uyğun yemək tapılmadı."
+
+#: templates/owner/owner_nav.html:10 templates/owner/settings.html:4
+#, fuzzy
+#| msgid "Restaurant settings saved."
+msgid "Restaurant Settings"
+msgstr "Restoran parametrləri yadda saxlanıldı."
+
+#: templates/owner/owner_nav.html:27
+msgid "View Public Menu"
+msgstr "İctimai menyuya bax"
+
+#: templates/owner/qr.html:8
+msgid "Your public menu QR code"
+msgstr "İctimai menyu QR kodunuz"
+
+#: templates/owner/qr.html:9
+msgid "Customers scan this code to open your menu."
+msgstr "Müştərilər menyunu açmaq üçün bu kodu skan edir."
+
+#: templates/owner/qr.html:14
+#, fuzzy
+#| msgid "View Public Menu"
+msgid "Public menu URL"
+msgstr "İctimai menyuya bax"
+
+#: templates/owner/qr.html:18
+msgid "Download PNG"
+msgstr "PNG yüklə"
+
+#: templates/owner/qr.html:19
+msgid "Preview menu"
+msgstr "Menyuya bax"
+
+#: templates/owner/qr.html:21
+msgid "Print this QR code and place it on tables, receipts or flyers."
+msgstr "Bu QR kodu çap edib masalara, çeklərə və ya vərəqələrə yerləşdirin."
+
+#: templates/owner/settings.html:8
+msgid "Your restaurant is inactive. Activation is managed by the platform administrator."
+msgstr "Restoranınız aktiv deyil. Aktivləşdirmə platforma administratoru tərəfindən idarə olunur."
+
+#: templates/owner/settings.html:23
+msgid "Save settings"
+msgstr "Parametrləri saxla"
+
+#: templates/public/menu.html:110
+msgid "Opening Hours"
+msgstr "İş saatları"
+
+#: templates/public/menu.html:139
+msgid "Show on Map"
+msgstr "Xəritədə göstər"
+
+#: templates/public/menu.html:149
+msgid "Search dishes…"
+msgstr "Yemək axtar…"
+
+#: templates/public/menu.html:204
+msgid "Menu coming soon"
+msgstr "Menyu tezliklə"
+
+#: templates/public/menu.html:205
+msgid "The kitchen is putting the finishing touches on this menu. Please check back shortly."
+msgstr "Mətbəx bu menyuya son toxunuşları edir. Qısa müddətə yenidən yoxlayın."
+
+#: templates/public/menu.html:211
+msgid "No dishes match your search."
+msgstr "Axtarışınıza uyğun yemək tapılmadı."
+
+#: templates/public/menu.html:219 templates/site/home.html:13
+msgid "Digital Menu"
+msgstr "Rəqəmsal Menyu"
+
+#: templates/public/partials/dish_card.html:26
+msgid "Details"
+msgstr "Ətraflı"
+
+#: templates/registration/login.html:10
+msgid "Sign in"
+msgstr "Daxil ol"
+
+#: templates/registration/login.html:21
+msgid "Username"
+msgstr "İstifadəçi adı"
+
+#: templates/registration/login.html:25
+#: templates/registration/password_change_done.html:11
+msgid "Password"
+msgstr "Şifrə"
+
+#: templates/site/base_site.html:63 templates/site/base_site.html:83
+#: templates/site/base_site.html:130
+msgid "Features"
+msgstr "Xüsusiyyətlər"
+
+#: templates/site/base_site.html:64 templates/site/base_site.html:84
+#: templates/site/base_site.html:131 templates/site/home.html:124
+#: templates/site/pricing.html:4 templates/site/pricing.html:11
+#: templates/site/request_plan.html:11
+#: templates/site/request_plan_success.html:17
+msgid "Pricing"
+msgstr "Qiymətlər"
+
+#: templates/site/base_site.html:65 templates/site/base_site.html:85
+#: templates/site/base_site.html:132 templates/site/demo.html:4
+#: templates/site/demo.html:10 templates/site/home.html:140
+msgid "Demo"
+msgstr "Demo"
+
+#: templates/site/base_site.html:66 templates/site/base_site.html:86
+#: templates/site/base_site.html:133 templates/site/base_site.html:138
+#: templates/site/contact.html:4 templates/site/contact.html:14
+#: templates/site/home.html:179
+msgid "Contact"
+msgstr "Əlaqə"
+
+#: templates/site/base_site.html:71 templates/site/base_site.html:90
+#: templates/site/base_site.html:134
+msgid "Login"
+msgstr "Giriş"
+
+#: templates/site/base_site.html:72 templates/site/base_site.html:91
+#: templates/site/contact_success.html:15 templates/site/home.html:17
+#: templates/site/request_plan_success.html:16
+msgid "Get Started"
+msgstr "Başla"
+
+#: templates/site/contact.html:19
+msgid "Let's talk about your menu"
+msgstr "Menyunuzu müzakirə edək"
+
+#: templates/site/contact.html:23
+msgid "Have questions or want to bring your restaurant online? Contact our team directly."
+msgstr "Suallarınız var və ya restoranınızı onlaynə gətirmək istəyirsiniz? Komandamızla birbaşa əlaqə saxlayın."
+
+#: templates/site/contact.html:41
+msgid "Call us directly"
+msgstr "Birbaşa zəng edin"
+
+#: templates/site/contact.html:50
+msgid "We're happy to answer your questions."
+msgstr "Suallarınızı məmnuniyyətlə cavablandırırıq."
+
+#: templates/site/contact.html:60
+msgid "Call Now"
+msgstr "İndi zəng edin"
+
+#: templates/site/contact.html:74
+msgid "Message us on WhatsApp"
+msgstr "WhatsApp-da yazın"
+
+#: templates/site/contact.html:78
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: templates/site/contact.html:82
+msgid "Send us a message and our team will get back to you."
+msgstr "Bizə mesaj göndərin, komandamız sizə cavab verəcək."
+
+#: templates/site/contact.html:92
+msgid "Chat on WhatsApp"
+msgstr "WhatsApp-da söhbət"
+
+#: templates/site/contact.html:100
+msgid "Ready to transform your restaurant menu? We'd love to hear from you."
+msgstr "Restoran menyunuzu dəyişməyə hazırsınız? Sizdən eşitməyi seərik."
+
+#: templates/site/contact_success.html:4
+#: templates/site/request_plan_success.html:4
+msgid "Thank you"
+msgstr "Təşəkkürlər"
+
+#: templates/site/contact_success.html:13
+#: templates/site/request_plan_success.html:13
+msgid "Thank you for your interest!"
+msgstr "Maraq göstərdiyiniz üçün təşəkkürlər!"
+
+#: templates/site/contact_success.html:14
+#: templates/site/request_plan_success.html:14 website/views.py:65
+#: website/views.py:83
+msgid "Thank you for your interest! Our team will contact you shortly."
+msgstr "Maraq göstərdiyiniz üçün təşəkkürlər! Komandamız tezliklə sizinlə əlaqə saxlayacaq."
+
+#: templates/site/demo.html:11
+msgid "Experience the real thing"
+msgstr "Real görüntünü yaşayın"
+
+#: templates/site/demo.html:12
+msgid "This is a live demo restaurant, rendered by the exact same system your guests will use. Browse, tap a dish, switch languages."
+msgstr "Bu, qonaqlarınızın istifadə edəcəyi əks sistemlə göstərilən canlı demo restoranıdır. Gəzin, yeməyə toxunun, dili dəyişin."
+
+#: templates/site/demo.html:15 templates/site/home.html:18
+#: templates/site/home.html:146
+msgid "Live Demo"
+msgstr "Canlı Demo"
+
+#: templates/site/home.html:14
+msgid "Digital menus, served in seconds"
+msgstr "Rəqəmsal menyu — saniyələr içində"
+
+#: templates/site/home.html:15
+msgid "Give your guests a beautiful, multilingual digital menu they open by scanning a single QR code. No apps, no printing, no waiting."
+msgstr "Qonaqlarınıza tək bir QR kod skan edərək açdıqları gözəl, çoxdilli rəqəmsal menyu təqdim edin. Nə tətbiq, nə çap, nə gözləmə."
+
+#: templates/site/home.html:36
+msgid "Popular"
+msgstr "Populyar"
+
+#: templates/site/home.html:78
+#, fuzzy
+#| msgid "Register your restaurant"
+msgid "Everything your restaurant needs"
+msgstr "Restoranınızı qeydiyyatdan keçirin"
+
+#: templates/site/home.html:102
+msgid "Live in four simple steps"
+msgstr "Dört sadə addımda hazırdır"
+
+#: templates/site/home.html:109
+msgid "Register your restaurant"
+msgstr "Restoranınızı qeydiyyatdan keçirin"
+
+#: templates/site/home.html:110
+msgid "Add categories and products"
+msgstr "Kateqoriya və məhsullar əlavə edin"
+
+#: templates/site/home.html:111
+msgid "Customize your digital menu"
+msgstr "Rəqəmsal menyunuzu fərdiləşdirin"
+
+#: templates/site/home.html:112
+msgid "Generate and display your QR code"
+msgstr "QR kodunuzu yaradın və nümayiş etdirin"
+
+#: templates/site/home.html:125 templates/site/pricing.html:12
+msgid "Simple, transparent pricing"
+msgstr "Sadə, şəffaf qiymətlər"
+
+#: templates/site/home.html:126 templates/site/pricing.html:13
+msgid "Choose a plan and our team will contact you to arrange everything personally."
+msgstr "Plan seçin, komandamız hər şeyi şəxsən təşkil etmək üçün sizinlə əlaqə saxlayacaq."
+
+#: templates/site/home.html:141
+msgid "See a real menu in action"
+msgstr "Real menyunu iş başında görün"
+
+#: templates/site/home.html:142
+msgid "Open the live demo restaurant exactly as your guests will see it after scanning your QR code."
+msgstr "Canlı demo restoranı tam olaraq qonaqlarınızın QR kodunuzu skan etdikdən sonra görəcəyi kimi açın."
+
+#: templates/site/home.html:158
+msgid "Questions, answered"
+msgstr "Suallar, cavablar"
+
+#: templates/site/home.html:181
+msgid "Tell us about your restaurant and we'll get back to you within one business day."
+msgstr "Restoranınızdan bizə yazın, bir iş günü ərzində sizinlə əlaqə saxlayacağıq."
+
+#: templates/site/partials/contact_form.html:12
+msgid "Send Message"
+msgstr "Mesaj göndər"
+
+#: templates/site/partials/plan_card.html:4
+msgid "Recommended"
+msgstr "Tövsiyə olunur"
+
+#: templates/site/partials/plan_card.html:10
+msgid "per month"
+msgstr "ayda"
+
+#: templates/site/partials/plan_card.html:13
+msgid "per year"
+msgstr "ildə"
+
+#: templates/site/partials/plan_card.html:24
+msgid "Select Plan"
+msgstr "Planı seç"
+
+#: templates/site/request_plan.html:4
+msgid "Request a plan"
+msgstr "Plan istə"
+
+#: templates/site/request_plan.html:17
+msgid "Selected plan"
+msgstr "Seçilmiş plan"
+
+#: templates/site/request_plan.html:21
+msgid "Billing preference"
+msgstr "Ödəniş üstünlüyü"
+
+#: templates/site/request_plan.html:23
+msgid "Yearly"
+msgstr "İllik"
+
+#: templates/site/request_plan.html:23
+msgid "Monthly"
+msgstr "Aylıq"
+
+#: templates/site/request_plan.html:38
+msgid "Request this plan"
+msgstr "Bu planı istə"

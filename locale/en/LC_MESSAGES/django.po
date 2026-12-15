@@ -1,0 +1,728 @@
+# ENGLISH (BASE) TRANSLATIONS — msgstr values are filled in automatically
+# by editing tools; this file documents the master string list. The template
+# source strings ARE the English text, so no separate translation is needed.
+msgid ""
+msgstr ""
+"Project-Id-Version: QR Menu SaaS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 11:19+0000\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: accounts/views.py:21
+msgid "Welcome back!"
+msgstr ""
+
+#: accounts/views.py:30
+msgid "You have been logged out."
+msgstr ""
+
+#: dashboard/owner_views.py:51
+msgid "Restaurant settings saved."
+msgstr ""
+
+#: dashboard/owner_views.py:74
+#, python-format
+msgid "Category '%(name)s' added."
+msgstr ""
+
+#: dashboard/owner_views.py:86
+msgid "Category updated."
+msgstr ""
+
+#: dashboard/owner_views.py:98
+#, python-format
+msgid "Category is now %(state)s."
+msgstr ""
+
+#: dashboard/owner_views.py:98 dashboard/views.py:114 dashboard/views.py:199
+msgid "active"
+msgstr ""
+
+#: dashboard/owner_views.py:98 dashboard/views.py:114 dashboard/views.py:199
+msgid "inactive"
+msgstr ""
+
+#: dashboard/owner_views.py:127
+#, python-format
+msgid "Category '%(name)s' deleted."
+msgstr ""
+
+#: dashboard/owner_views.py:167
+#, python-format
+msgid "Product '%(name)s' added."
+msgstr ""
+
+#: dashboard/owner_views.py:181
+msgid "Product updated."
+msgstr ""
+
+#: dashboard/owner_views.py:183 dashboard/views.py:105
+#, python-format
+msgid "Edit: %(name)s"
+msgstr ""
+
+#: dashboard/owner_views.py:193
+#, python-format
+msgid "'%(name)s' is now %(state)s."
+msgstr ""
+
+#: dashboard/owner_views.py:193
+msgid "available"
+msgstr ""
+
+#: dashboard/owner_views.py:193
+msgid "unavailable"
+msgstr ""
+
+#: dashboard/owner_views.py:222
+#, python-format
+msgid "Product '%(name)s' deleted."
+msgstr ""
+
+#: dashboard/views.py:77
+#, python-format
+msgid "Restaurant '%(name)s' created."
+msgstr ""
+
+#: dashboard/views.py:79
+msgid "Create Restaurant"
+msgstr ""
+
+#: dashboard/views.py:103
+msgid "Restaurant updated."
+msgstr ""
+
+#: dashboard/views.py:114
+#, python-format
+msgid "Restaurant '%(name)s' is now %(state)s."
+msgstr ""
+
+#: dashboard/views.py:126
+msgid "Invalid payment status."
+msgstr ""
+
+#: dashboard/views.py:132
+msgid "Payment status updated."
+msgstr ""
+
+#: dashboard/views.py:142
+#, python-format
+msgid "Restaurant '%(name)s' deleted."
+msgstr ""
+
+#: dashboard/views.py:168
+#, python-format
+msgid "Owner '%(name)s' created and assigned to '%(restaurant)s'."
+msgstr ""
+
+#: dashboard/views.py:170
+msgid "Create Owner"
+msgstr ""
+
+#: dashboard/views.py:188
+msgid "Owner updated."
+msgstr ""
+
+#: dashboard/views.py:190
+#, python-format
+msgid "Edit Owner: %(name)s"
+msgstr ""
+
+#: dashboard/views.py:199
+#, python-format
+msgid "Owner '%(name)s' is now %(state)s."
+msgstr ""
+
+#: dashboard/views.py:213
+#, python-format
+msgid "Password reset for '%(name)s'."
+msgstr ""
+
+#: qrmenu_project/settings.py:97
+msgid "Azərbaycan"
+msgstr ""
+
+#: qrmenu_project/settings.py:98
+msgid "English"
+msgstr ""
+
+#: qrmenu_project/settings.py:99
+msgid "Русский"
+msgstr ""
+
+#: templates/dashboard/admin_nav.html:6 templates/dashboard/home.html:4
+#: templates/owner/dashboard.html:4 templates/owner/owner_nav.html:6
+msgid "Dashboard"
+msgstr ""
+
+#: templates/dashboard/admin_nav.html:10
+#: templates/dashboard/restaurants/list.html:4
+msgid "Restaurants"
+msgstr ""
+
+#: templates/dashboard/admin_nav.html:14
+msgid "Owners"
+msgstr ""
+
+#: templates/dashboard/admin_nav.html:18 templates/owner/owner_nav.html:32
+#: templates/registration/password_change_form.html:8
+msgid "Change Password"
+msgstr ""
+
+#: templates/dashboard/home.html:6 templates/dashboard/restaurants/list.html:6
+#: templates/dashboard/restaurants/list.html:71
+msgid "Add Restaurant"
+msgstr ""
+
+#: templates/dashboard/home.html:20
+msgid "Recently added restaurants"
+msgstr ""
+
+#: templates/dashboard/home.html:21
+msgid "View all"
+msgstr ""
+
+#: templates/dashboard/home.html:36 templates/dashboard/owners/list.html:14
+#: templates/dashboard/owners/list.html:42
+#: templates/dashboard/restaurants/detail.html:65
+#: templates/dashboard/restaurants/list.html:14
+#: templates/dashboard/restaurants/list.html:58
+#: templates/owner/categories/list.html:26
+msgid "Active"
+msgstr ""
+
+#: templates/dashboard/home.html:36 templates/dashboard/owners/list.html:15
+#: templates/dashboard/owners/list.html:42
+#: templates/dashboard/restaurants/detail.html:41
+#: templates/dashboard/restaurants/detail.html:65
+#: templates/dashboard/restaurants/list.html:15
+#: templates/dashboard/restaurants/list.html:58
+#: templates/owner/categories/list.html:26
+msgid "Inactive"
+msgstr ""
+
+#: templates/dashboard/home.html:46
+#: templates/dashboard/restaurants/detail.html:97
+msgid "Create"
+msgstr ""
+
+#: templates/dashboard/owners/form.html:23
+#: templates/dashboard/restaurants/form.html:22
+#: templates/owner/categories/form.html:18 templates/owner/items/form.html:19
+msgid "Save"
+msgstr ""
+
+#: templates/dashboard/owners/form.html:24
+#: templates/dashboard/restaurants/form.html:23
+#: templates/owner/categories/form.html:19 templates/owner/items/form.html:20
+#: templates/registration/password_change_form.html:21
+msgid "Cancel"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:4
+msgid "Restaurant Owners"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:6
+#: templates/dashboard/owners/list.html:56
+msgid "Add Owner"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:11
+msgid "Search by username, email or restaurant…"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:13
+msgid "All owners"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:17
+#: templates/dashboard/restaurants/list.html:23
+#: templates/owner/items/list.html:23
+msgid "Filter"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:18
+#: templates/dashboard/restaurants/list.html:24
+#: templates/owner/items/list.html:24
+msgid "Reset"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:26
+#: templates/dashboard/restaurants/list.html:33
+msgid "Owner"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:27
+#: templates/dashboard/restaurants/list.html:32
+msgid "Restaurant"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:28
+#: templates/dashboard/restaurants/list.html:36
+msgid "Status"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:29
+msgid "Created"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:30
+#: templates/dashboard/restaurants/list.html:37
+#: templates/owner/items/list.html:36
+msgid "Actions"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:46
+#: templates/dashboard/restaurants/detail.html:8
+#: templates/dashboard/restaurants/list.html:61
+#: templates/owner/categories/list.html:27 templates/owner/items/list.html:62
+msgid "Edit"
+msgstr ""
+
+#: templates/dashboard/owners/list.html:55
+msgid "No owners found."
+msgstr ""
+
+#: templates/dashboard/restaurants/detail.html:25
+#: templates/owner/dashboard.html:71
+msgid "Phone"
+msgstr ""
+
+#: templates/dashboard/restaurants/detail.html:26
+#: templates/owner/dashboard.html:72
+msgid "Email"
+msgstr ""
+
+#: templates/dashboard/restaurants/detail.html:27
+msgid "Slug"
+msgstr ""
+
+#: templates/dashboard/restaurants/detail.html:34
+#: templates/owner/categories/list.html:4 templates/owner/dashboard.html:14
+#: templates/owner/owner_nav.html:14
+msgid "Categories"
+msgstr ""
+
+#: templates/dashboard/restaurants/detail.html:34
+#: templates/owner/dashboard.html:15 templates/owner/items/list.html:4
+#: templates/owner/owner_nav.html:18
+msgid "Products"
+msgstr ""
+
+#: templates/dashboard/restaurants/detail.html:103
+#: templates/owner/categories/list.html:29 templates/owner/items/list.html:64
+msgid "Delete"
+msgstr ""
+
+#: templates/dashboard/restaurants/list.html:11
+msgid "Search by name, slug or email…"
+msgstr ""
+
+#: templates/dashboard/restaurants/list.html:13
+msgid "All statuses"
+msgstr ""
+
+#: templates/dashboard/restaurants/list.html:18
+msgid "All payment states"
+msgstr ""
+
+#: templates/dashboard/restaurants/list.html:34
+msgid "Menu items"
+msgstr ""
+
+#: templates/dashboard/restaurants/list.html:35
+msgid "Payment"
+msgstr ""
+
+#: templates/dashboard/restaurants/list.html:70
+msgid "No restaurants match your filters."
+msgstr ""
+
+#: templates/dashboard/shell.html:20
+msgid "Super Admin"
+msgstr ""
+
+#: templates/dashboard/shell.html:20
+msgid "Restaurant Owner"
+msgstr ""
+
+#: templates/dashboard/shell.html:22
+msgid "Sign out"
+msgstr ""
+
+#: templates/owner/categories/list.html:6
+#: templates/owner/categories/list.html:37
+msgid "Add Category"
+msgstr ""
+
+#: templates/owner/categories/list.html:28
+msgid "Deactivate"
+msgstr ""
+
+#: templates/owner/categories/list.html:28
+msgid "Activate"
+msgstr ""
+
+#: templates/owner/categories/list.html:36
+msgid "No categories yet."
+msgstr ""
+
+#: templates/owner/dashboard.html:16 templates/owner/dashboard.html:47
+#: templates/owner/items/list.html:20 templates/owner/items/list.html:58
+msgid "Available"
+msgstr ""
+
+#: templates/owner/dashboard.html:17 templates/owner/dashboard.html:47
+#: templates/owner/items/list.html:21 templates/owner/items/list.html:58
+msgid "Unavailable"
+msgstr ""
+
+#: templates/owner/dashboard.html:22
+msgid "Quick actions"
+msgstr ""
+
+#: templates/owner/dashboard.html:25 templates/owner/items/list.html:33
+msgid "Category"
+msgstr ""
+
+#: templates/owner/dashboard.html:26 templates/owner/items/list.html:32
+msgid "Product"
+msgstr ""
+
+#: templates/owner/dashboard.html:27 templates/owner/owner_nav.html:22
+#: templates/owner/qr.html:4
+msgid "QR Code"
+msgstr ""
+
+#: templates/owner/items/list.html:6 templates/owner/items/list.html:75
+msgid "Add Product"
+msgstr ""
+
+#: templates/owner/items/list.html:11
+msgid "Search products…"
+msgstr ""
+
+#: templates/owner/items/list.html:13
+msgid "All categories"
+msgstr ""
+
+#: templates/owner/items/list.html:19 templates/public/menu.html:158
+msgid "All"
+msgstr ""
+
+#: templates/owner/items/list.html:34 templates/public/menu.html:235
+msgid "Price"
+msgstr ""
+
+#: templates/owner/items/list.html:35
+msgid "Availability"
+msgstr ""
+
+#: templates/owner/items/list.html:63
+msgid "Mark unavailable"
+msgstr ""
+
+#: templates/owner/items/list.html:63
+msgid "Mark available"
+msgstr ""
+
+#: templates/owner/items/list.html:74
+msgid "No products match your filters."
+msgstr ""
+
+#: templates/owner/owner_nav.html:10 templates/owner/settings.html:4
+msgid "Restaurant Settings"
+msgstr ""
+
+#: templates/owner/owner_nav.html:27
+msgid "View Public Menu"
+msgstr ""
+
+#: templates/owner/qr.html:8
+msgid "Your public menu QR code"
+msgstr ""
+
+#: templates/owner/qr.html:9
+msgid "Customers scan this code to open your menu."
+msgstr ""
+
+#: templates/owner/qr.html:14
+msgid "Public menu URL"
+msgstr ""
+
+#: templates/owner/qr.html:18
+msgid "Download PNG"
+msgstr ""
+
+#: templates/owner/qr.html:19
+msgid "Preview menu"
+msgstr ""
+
+#: templates/owner/qr.html:21
+msgid "Print this QR code and place it on tables, receipts or flyers."
+msgstr ""
+
+#: templates/owner/settings.html:8
+msgid "Your restaurant is inactive. Activation is managed by the platform administrator."
+msgstr ""
+
+#: templates/owner/settings.html:23
+msgid "Save settings"
+msgstr ""
+
+#: templates/public/menu.html:110
+msgid "Opening Hours"
+msgstr ""
+
+#: templates/public/menu.html:139
+msgid "Show on Map"
+msgstr ""
+
+#: templates/public/menu.html:149
+msgid "Search dishes…"
+msgstr ""
+
+#: templates/public/menu.html:204
+msgid "Menu coming soon"
+msgstr ""
+
+#: templates/public/menu.html:205
+msgid "The kitchen is putting the finishing touches on this menu. Please check back shortly."
+msgstr ""
+
+#: templates/public/menu.html:211
+msgid "No dishes match your search."
+msgstr ""
+
+#: templates/public/menu.html:219 templates/site/home.html:13
+msgid "Digital Menu"
+msgstr ""
+
+#: templates/public/partials/dish_card.html:26
+msgid "Details"
+msgstr ""
+
+#: templates/registration/login.html:10
+msgid "Sign in"
+msgstr ""
+
+#: templates/registration/login.html:21
+msgid "Username"
+msgstr ""
+
+#: templates/registration/login.html:25
+#: templates/registration/password_change_done.html:11
+msgid "Password"
+msgstr ""
+
+#: templates/site/base_site.html:63 templates/site/base_site.html:83
+#: templates/site/base_site.html:130
+msgid "Features"
+msgstr ""
+
+#: templates/site/base_site.html:64 templates/site/base_site.html:84
+#: templates/site/base_site.html:131 templates/site/home.html:124
+#: templates/site/pricing.html:4 templates/site/pricing.html:11
+#: templates/site/request_plan.html:11
+#: templates/site/request_plan_success.html:17
+msgid "Pricing"
+msgstr ""
+
+#: templates/site/base_site.html:65 templates/site/base_site.html:85
+#: templates/site/base_site.html:132 templates/site/demo.html:4
+#: templates/site/demo.html:10 templates/site/home.html:140
+msgid "Demo"
+msgstr ""
+
+#: templates/site/base_site.html:66 templates/site/base_site.html:86
+#: templates/site/base_site.html:133 templates/site/base_site.html:138
+#: templates/site/contact.html:4 templates/site/contact.html:14
+#: templates/site/home.html:179
+msgid "Contact"
+msgstr ""
+
+#: templates/site/base_site.html:71 templates/site/base_site.html:90
+#: templates/site/base_site.html:134
+msgid "Login"
+msgstr ""
+
+#: templates/site/base_site.html:72 templates/site/base_site.html:91
+#: templates/site/contact_success.html:15 templates/site/home.html:17
+#: templates/site/request_plan_success.html:16
+msgid "Get Started"
+msgstr ""
+
+#: templates/site/contact.html:19
+msgid "Let's talk about your menu"
+msgstr ""
+
+#: templates/site/contact.html:23
+msgid "Have questions or want to bring your restaurant online? Contact our team directly."
+msgstr ""
+
+#: templates/site/contact.html:41
+msgid "Call us directly"
+msgstr ""
+
+#: templates/site/contact.html:50
+msgid "We're happy to answer your questions."
+msgstr ""
+
+#: templates/site/contact.html:60
+msgid "Call Now"
+msgstr ""
+
+#: templates/site/contact.html:74
+msgid "Message us on WhatsApp"
+msgstr ""
+
+#: templates/site/contact.html:78
+msgid "WhatsApp"
+msgstr ""
+
+#: templates/site/contact.html:82
+msgid "Send us a message and our team will get back to you."
+msgstr ""
+
+#: templates/site/contact.html:92
+msgid "Chat on WhatsApp"
+msgstr ""
+
+#: templates/site/contact.html:100
+msgid "Ready to transform your restaurant menu? We'd love to hear from you."
+msgstr ""
+
+#: templates/site/contact_success.html:4
+#: templates/site/request_plan_success.html:4
+msgid "Thank you"
+msgstr ""
+
+#: templates/site/contact_success.html:13
+#: templates/site/request_plan_success.html:13
+msgid "Thank you for your interest!"
+msgstr ""
+
+#: templates/site/contact_success.html:14
+#: templates/site/request_plan_success.html:14 website/views.py:65
+#: website/views.py:83
+msgid "Thank you for your interest! Our team will contact you shortly."
+msgstr ""
+
+#: templates/site/demo.html:11
+msgid "Experience the real thing"
+msgstr ""
+
+#: templates/site/demo.html:12
+msgid "This is a live demo restaurant, rendered by the exact same system your guests will use. Browse, tap a dish, switch languages."
+msgstr ""
+
+#: templates/site/demo.html:15 templates/site/home.html:18
+#: templates/site/home.html:146
+msgid "Live Demo"
+msgstr ""
+
+#: templates/site/home.html:14
+msgid "Digital menus, served in seconds"
+msgstr ""
+
+#: templates/site/home.html:15
+msgid "Give your guests a beautiful, multilingual digital menu they open by scanning a single QR code. No apps, no printing, no waiting."
+msgstr ""
+
+#: templates/site/home.html:36
+msgid "Popular"
+msgstr ""
+
+#: templates/site/home.html:78
+msgid "Everything your restaurant needs"
+msgstr ""
+
+#: templates/site/home.html:102
+msgid "Live in four simple steps"
+msgstr ""
+
+#: templates/site/home.html:109
+msgid "Register your restaurant"
+msgstr ""
+
+#: templates/site/home.html:110
+msgid "Add categories and products"
+msgstr ""
+
+#: templates/site/home.html:111
+msgid "Customize your digital menu"
+msgstr ""
+
+#: templates/site/home.html:112
+msgid "Generate and display your QR code"
+msgstr ""
+
+#: templates/site/home.html:125 templates/site/pricing.html:12
+msgid "Simple, transparent pricing"
+msgstr ""
+
+#: templates/site/home.html:126 templates/site/pricing.html:13
+msgid "Choose a plan and our team will contact you to arrange everything personally."
+msgstr ""
+
+#: templates/site/home.html:141
+msgid "See a real menu in action"
+msgstr ""
+
+#: templates/site/home.html:142
+msgid "Open the live demo restaurant exactly as your guests will see it after scanning your QR code."
+msgstr ""
+
+#: templates/site/home.html:158
+msgid "Questions, answered"
+msgstr ""
+
+#: templates/site/home.html:181
+msgid "Tell us about your restaurant and we'll get back to you within one business day."
+msgstr ""
+
+#: templates/site/partials/contact_form.html:12
+msgid "Send Message"
+msgstr ""
+
+#: templates/site/partials/plan_card.html:4
+msgid "Recommended"
+msgstr ""
+
+#: templates/site/partials/plan_card.html:10
+msgid "per month"
+msgstr ""
+
+#: templates/site/partials/plan_card.html:13
+msgid "per year"
+msgstr ""
+
+#: templates/site/partials/plan_card.html:24
+msgid "Select Plan"
+msgstr ""
+
+#: templates/site/request_plan.html:4
+msgid "Request a plan"
+msgstr ""
+
+#: templates/site/request_plan.html:17
+msgid "Selected plan"
+msgstr ""
+
+#: templates/site/request_plan.html:21
+msgid "Billing preference"
+msgstr ""
+
+#: templates/site/request_plan.html:23
+msgid "Yearly"
+msgstr ""
+
+#: templates/site/request_plan.html:23
+msgid "Monthly"
+msgstr ""
+
+#: templates/site/request_plan.html:38
+msgid "Request this plan"
+msgstr ""

@@ -1,0 +1,42 @@
+{% extends "owner/owner_nav.html" %}
+{% load i18n %}
+{% block title %}Categories — Owner{% endblock %}
+{% block page_title %}{% trans "Categories" %}{% endblock %}
+{% block header_actions %}
+<a href="{% url 'owner:category_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ {% trans "Add Category" %}</a>
+{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+    {% if categories %}
+    <ul class="divide-y divide-slate-100">
+      {% for category in categories %}
+      <li class="flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+          <div class="flex flex-col gap-0.5">
+            <form method="post" action="{% url 'owner:category_move' category.pk 'up' %}">{% csrf_token %}<button type="submit" class="text-xs text-slate-400 hover:text-brand-600 {% if forloop.first %}opacity-30 pointer-events-none{% endif %}">&#9650;</button></form>
+            <form method="post" action="{% url 'owner:category_move' category.pk 'down' %}">{% csrf_token %}<button type="submit" class="text-xs text-slate-400 hover:text-brand-600 {% if forloop.last %}opacity-30 pointer-events-none{% endif %}">&#9660;</button></form>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-900">{{ category.name }}</p>
+            <p class="text-xs text-slate-500">{{ category.item_count }}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          {% if category.is_active %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{% trans "Inactive" %}</span>{% endif %}
+          <a href="{% url 'owner:category_edit' category.pk %}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">{% trans "Edit" %}</a>
+          <form method="post" action="{% url 'owner:category_toggle' category.pk %}">{% csrf_token %}<button type="submit" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">{% if category.is_active %}{% trans "Deactivate" %}{% else %}{% trans "Activate" %}{% endif %}</button></form>
+          <form method="post" action="{% url 'owner:category_delete' category.pk %}" onsubmit="return confirm('Delete this category? Products in it will become uncategorized.');">{% csrf_token %}<button type="submit" class="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 transition">{% trans "Delete" %}</button></form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="px-6 py-12 text-center">
+      <p class="text-sm text-slate-500">{% trans "No categories yet." %}</p>
+      <a href="{% url 'owner:category_create' %}" class="mt-3 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Add Category" %}</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

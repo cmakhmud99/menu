@@ -1,0 +1,31 @@
+{% load i18n %}
+<article class="dish-card rise relative cursor-pointer overflow-hidden rounded-3xl bg-white shadow-[0_2px_12px_rgb(28_25_23/_.06)]" data-dish='{"name": "{{ item.display_name|escapejs }}", "desc": "{{ item.display_description|escapejs }}", "price": "{{ item.price }}", "img": "{% if item.image %}{{ item.image.url }}{% endif %}", "cat": "{{ item.category.display_name|escapejs }}"}'>
+  <div class="relative aspect-[16/10] w-full overflow-hidden bg-cream-100 {% if not item.image %}hidden{% endif %}">
+    {% if item.image %}
+    <img src="{{ item.image.url }}" alt="{{ item.display_name }}" loading="lazy" class="dish-img h-full w-full object-cover">
+    <div class="absolute inset-x-0 bottom-0 h-20" style="background: linear-gradient(180deg, transparent, rgb(12 10 9 / .18));"></div>
+    {% endif %}
+  </div>
+  <div class="p-5">
+    <div class="flex items-start justify-between gap-4">
+      <h3 class="text-lg leading-snug text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;">{{ item.display_name }}</h3>
+      <div class="flex flex-shrink-0 items-baseline gap-1 pt-0.5">
+        <span class="text-lg font-semibold text-gold-600" style="font-family: Fraunces, serif;">{{ item.price }}</span>
+      </div>
+    </div>
+    {% if item.display_description %}
+    <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-500">{{ item.display_description }}</p>
+    {% endif %}
+    <div class="mt-3 flex items-center justify-between">
+      {% if item.category %}
+      <span class="rounded-full bg-cream-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-600">{{ item.category.display_name }}</span>
+      {% else %}
+      <span></span>
+      {% endif %}
+      <span class="flex items-center gap-1 text-[11px] font-medium uppercase tracking-wider text-ink-400">
+        {% trans "Details" %}
+        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </span>
+    </div>
+  </div>
+</article>

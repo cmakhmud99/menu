@@ -1,0 +1,30 @@
+{% extends "site/base_site.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Demo" %} — QR Menu{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden pb-24 pt-36">
+  <div class="glow pointer-events-none absolute inset-0"></div>
+  <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <p class="rise text-xs font-semibold uppercase tracking-[0.25em] text-gold-600">{% trans "Demo" %}</p>
+    <h1 class="rise rise-1 mt-3 text-5xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;">{% trans "Experience the real thing" %}</h1>
+    <p class="rise rise-2 mx-auto mt-5 max-w-xl text-lg text-ink-500">{% trans "This is a live demo restaurant, rendered by the exact same system your guests will use. Browse, tap a dish, switch languages." %}</p>
+    <div class="rise rise-3 mt-10">
+      <a href="{% url 'menus:public_menu' 'demo-bistro' %}" class="btn-gold inline-flex items-center gap-2.5 rounded-full px-9 py-4 text-sm font-semibold text-white shadow-xl shadow-gold-400/20 transition">
+        {% trans "Live Demo" %}
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+    <div class="relative mx-auto mt-16 w-full max-w-[340px] rise rise-3">
+      <div class="absolute inset-0 -z-10 scale-110 rounded-[3rem] bg-gold-400/20 blur-3xl"></div>
+      <div class="rounded-[2.6rem] border border-stone-200 bg-ink-900 p-2.5 shadow-2xl shadow-black/25">
+        <div class="relative overflow-hidden rounded-[2.2rem] bg-cream-50">
+          <img src="https://images.pexels.com/photos/37968303/pexels-photo-37968303.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Demo restaurant menu preview" class="h-72 w-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

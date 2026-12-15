@@ -1,0 +1,25 @@
+{% load i18n %}
+<div class="reveal relative overflow-hidden rounded-3xl border border-cream-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 {% if plan.is_recommended %}ring-2 ring-gold-400{% endif %}">
+  {% if plan.is_recommended %}
+  <span class="btn-gold absolute right-6 top-6 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">{% trans "Recommended" %}</span>
+  {% endif %}
+  <h3 class="text-xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;">{{ plan.name }}</h3>
+  {% if plan.description %}<p class="mt-1.5 text-sm text-ink-500">{{ plan.description }}</p>{% endif %}
+  <div class="mt-6 flex items-baseline gap-1.5">
+    <span class="text-4xl font-semibold text-ink-900" style="font-family: Fraunces, serif;">${% if plan.monthly_price != 0 %}{{ plan.monthly_price|floatformat:2 }}{% else %}0{% endif %}</span>
+    <span class="text-sm text-ink-400">{% trans "per month" %}</span>
+  </div>
+  {% if plan.yearly_price and plan.yearly_price != 0 %}
+  <p class="mt-1 text-xs text-ink-400">${{ plan.yearly_price|floatformat:2 }} {% trans "per year" %}</p>
+  {% endif %}
+  {% if plan.limits %}<p class="mt-3 inline-block rounded-full bg-cream-100 px-3 py-1 text-xs font-medium text-ink-600">{{ plan.limits }}</p>{% endif %}
+  <ul class="mt-6 space-y-2.5 border-t border-cream-200 pt-6 text-sm text-ink-700">
+    {% for feature in plan.feature_list %}
+    <li class="flex items-start gap-2.5">
+      <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      {{ feature }}
+    </li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'site:request_plan' plan.slug %}" class="btn-gold mt-8 block rounded-full px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition">{% trans "Select Plan" %}</a>
+</div>

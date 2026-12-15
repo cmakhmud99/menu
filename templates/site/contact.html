@@ -1,0 +1,106 @@
+{% extends "site/base_site.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Contact" %} — QR Menu{% endblock %}
+
+{% block content %}
+<section class="relative min-h-[80vh] overflow-hidden pb-24 pt-36">
+    <div class="glow pointer-events-none absolute inset-0"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+
+        <div class="mx-auto max-w-3xl text-center">
+            <p class="rise text-xs font-semibold uppercase tracking-[0.25em] text-gold-600">
+                {% trans "Contact" %}
+            </p>
+
+            <h1 class="rise rise-1 mt-4 text-5xl text-ink-900 sm:text-6xl"
+                style="font-family: Fraunces, serif; font-weight: 500;">
+                {% trans "Let's talk about your menu" %}
+            </h1>
+
+            <p class="rise rise-2 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-500">
+                {% trans "Have questions or want to bring your restaurant online? Contact our team directly." %}
+            </p>
+        </div>
+
+        <div class="mx-auto mt-16 grid max-w-5xl gap-6 md:grid-cols-2">
+
+            <!-- Phone -->
+            <div class="rise rounded-3xl border border-cream-200 bg-white p-8 text-center shadow-xl shadow-black/5 sm:p-12">
+
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gold-400/10 text-gold-600">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor" stroke-width="1.7">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M3 5a2 2 0 012-2h3.28a1 1 0 011.9.6l1.5 4.5a1 1 0 01-.5 1.2l-2.3 1.1a11 11 0 005.5 5.5l1.1-2.3a1 1 0 011.2-.5l4.5 1.5a1 1 0 01.7.9V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z"/>
+                    </svg>
+                </div>
+
+                <p class="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-ink-400">
+                    {% trans "Call us directly" %}
+                </p>
+
+                <a href="tel:+994XXXXXXXXX"
+                   class="mt-4 block break-words text-3xl font-semibold tracking-tight text-ink-900 transition hover:text-gold-600 sm:text-4xl lg:text-[2.6rem]">
+                    +994 XX XXX XX XX
+                </a>
+
+                <p class="mt-4 text-sm text-ink-400">
+                    {% trans "We're happy to answer your questions." %}
+                </p>
+
+                <a href="tel:+994XXXXXXXXX"
+                   class="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-ink-900 px-8 py-4 text-sm font-semibold text-white transition hover:bg-gold-500">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M3 5a2 2 0 012-2h3.28a1 1 0 011 .7l1.5 4.5a1 1 0 01-.5 1.2l-2.3 1.1a11 11 0 005.5 5.5l1.1-2.3a1 1 0 011.2-.5l4.5 1.5a1 1 0 01.7.9V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z"/>
+                    </svg>
+                    {% trans "Call Now" %}
+                </a>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="rise rise-2 rounded-3xl border border-green-100 bg-green-50/60 p-8 text-center shadow-xl shadow-black/5 sm:p-12">
+
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-green-500/10 text-green-600">
+                    <svg class="h-9 w-9" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4 0-.5.2-.8l.4-.5c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.4 3.6 1.2 2.6 3.4 4.7 6.1 5.7 1.9.8 2.9.8 3.6.5.6-.2 1.2-.9 1.4-1.5.2-.6.2-1.1.1-1.2l-1.9-.7z"/>
+                    </svg>
+                </div>
+
+                <p class="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-green-700">
+                    {% trans "Message us on WhatsApp" %}
+                </p>
+
+                <p class="mt-4 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+                    {% trans "WhatsApp" %}
+                </p>
+
+                <p class="mt-4 text-sm text-ink-500">
+                    {% trans "Send us a message and our team will get back to you." %}
+                </p>
+
+                <a href="https://wa.me/994XXXXXXXXX"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-green-500 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-green-500/20 transition hover:bg-green-600">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4 0-.5.2-.8l.4-.5c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.4 3.6 1.2 2.6 3.4 4.7 6.1 5.7 1.9.8 2.9.8 3.6.5.6-.2 1.2-.9 1.4-1.5.2-.6.2-1.1.1-1.2l-1.9-.7z"/>
+                    </svg>
+                    {% trans "Chat on WhatsApp" %}
+                </a>
+            </div>
+
+        </div>
+
+        <div class="rise rise-3 mx-auto mt-12 max-w-3xl text-center">
+            <p class="text-sm text-ink-400">
+                {% trans "Ready to transform your restaurant menu? We'd love to hear from you." %}
+            </p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "dashboard/admin_nav.html" %}
+{% load i18n %}
+{% block title %}Dashboard — Super Admin{% endblock %}
+{% block page_title %}{% trans "Dashboard" %}{% endblock %}
+{% block header_actions %}
+<a href="{% url 'dashboard:restaurant_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ {% trans "Add Restaurant" %}</a>
+{% endblock %}
+{% block content %}
+<div class="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
+  {% include "dashboard/partials/stat_card.html" with label="Restaurants" value=total_restaurants icon="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" color="emerald" %}
+  {% include "dashboard/partials/stat_card.html" with label="Active" value=active_restaurants icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" color="green" %}
+  {% include "dashboard/partials/stat_card.html" with label="Inactive" value=inactive_restaurants icon="M10 14L21 3m-9 3.5a6 6 0 110 12 6 6 0 010-12z" color="rose" %}
+  {% include "dashboard/partials/stat_card.html" with label="Owners" value=total_owners icon="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" color="sky" %}
+  {% include "dashboard/partials/stat_card.html" with label="Categories" value=total_categories icon="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" color="amber" %}
+  {% include "dashboard/partials/stat_card.html" with label="Products" value=total_products icon="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" color="violet" %}
+</div>
+
+<div class="mt-8 rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+    <h2 class="text-sm font-semibold text-slate-900">{% trans "Recently added restaurants" %}</h2>
+    <a href="{% url 'dashboard:restaurant_list' %}" class="text-sm font-medium text-brand-600 hover:text-brand-700">{% trans "View all" %}</a>
+  </div>
+  {% if recent_restaurants %}
+  <ul class="divide-y divide-slate-100">
+    {% for restaurant in recent_restaurants %}
+    <li>
+      <a href="{% url 'dashboard:restaurant_detail' restaurant.pk %}" class="flex items-center justify-between px-6 py-4 hover:bg-slate-50 transition">
+        <div class="flex items-center gap-3">
+          {% if restaurant.logo %}<img src="{{ restaurant.logo.url }}" class="h-9 w-9 rounded-lg object-cover" alt="">{% else %}<div class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-sm font-semibold text-slate-500">{{ restaurant.name|slice:":1" }}</div>{% endif %}
+          <div>
+            <p class="text-sm font-medium text-slate-900">{{ restaurant.name }}</p>
+            <p class="text-xs text-slate-500">/menu/{{ restaurant.slug }}/</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          {% if restaurant.is_active %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{% trans "Inactive" %}</span>{% endif %}
+          <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {% if restaurant.payment_status == 'paid' %}bg-emerald-50 text-emerald-700{% elif restaurant.payment_status == 'unpaid' %}bg-amber-50 text-amber-700{% else %}bg-rose-50 text-rose-700{% endif %}">{{ restaurant.get_payment_status_display }}</span>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="px-6 py-12 text-center">
+    <p class="text-sm text-slate-500">No restaurants yet.</p>
+    <a href="{% url 'dashboard:restaurant_create' %}" class="mt-3 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Create" %} your first restaurant</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

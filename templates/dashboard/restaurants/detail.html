@@ -1,0 +1,107 @@
+{% extends "dashboard/admin_nav.html" %}
+{% load i18n %}
+{% block title %}{{ restaurant.name }} — Super Admin{% endblock %}
+{% block page_title %}{{ restaurant.name }}{% endblock %}
+{% block header_actions %}
+<div class="flex items-center gap-2">
+  <a href="{% url 'menus:public_menu' restaurant.slug %}" target="_blank" class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">View public menu</a>
+  <a href="{% url 'dashboard:restaurant_edit' restaurant.pk %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Edit" %}</a>
+</div>
+{% endblock %}
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-3">
+  <div class="lg:col-span-2 space-y-6">
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-4">
+          {% if restaurant.logo %}<img src="{{ restaurant.logo.url }}" class="h-16 w-16 rounded-xl object-cover" alt="">{% else %}<div class="flex h-16 w-16 items-center justify-center rounded-xl bg-slate-100 text-xl font-bold text-slate-400">{{ restaurant.name|slice:":1" }}</div>{% endif %}
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">{{ restaurant.name }}</h2>
+            <p class="text-sm text-slate-500">{{ restaurant.address|default:"No address" }}</p>
+          </div>
+        </div>
+      </div>
+      <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
+        <div><dt class="text-slate-500">{% trans "Phone" %}</dt><dd class="font-medium text-slate-900">{{ restaurant.phone|default:"-" }}</dd></div>
+        <div><dt class="text-slate-500">{% trans "Email" %}</dt><dd class="font-medium text-slate-900">{{ restaurant.email|default:"-" }}</dd></div>
+        <div><dt class="text-slate-500">{% trans "Slug" %}</dt><dd class="font-medium text-slate-900">/menu/{{ restaurant.slug }}/</dd></div>
+        <div><dt class="text-slate-500">Created</dt><dd class="font-medium text-slate-900">{{ restaurant.created_at|date:"M d, Y" }}</dd></div>
+      </dl>
+      {% if restaurant.description %}<p class="mt-4 border-t border-slate-100 pt-4 text-sm text-slate-600">{{ restaurant.description }}</p>{% endif %}
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div class="border-b border-slate-200 px-6 py-4"><h2 class="text-sm font-semibold text-slate-900">{% trans "Categories" %} & {% trans "Products" %}</h2></div>
+      {% if categories %}
+      <div class="divide-y divide-slate-100">
+        {% for category in categories %}
+        <div class="px-6 py-4">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-medium text-slate-900">{{ category.name }} <span class="ml-2 text-xs text-slate-400">{{ category.items.count }} items</span></p>
+            {% if not category.is_active %}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-500">{% trans "Inactive" %}</span>{% endif %}
+          </div>
+          <ul class="mt-2 space-y-1">
+            {% for item in category.items.all %}
+            <li class="flex items-center justify-between text-sm text-slate-600"><span>{{ item.name }}</span><span class="text-slate-900 font-medium">{{ item.price }}</span></li>
+            {% empty %}<li class="text-xs text-slate-400">No products in this category.</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="px-6 py-10 text-center text-sm text-slate-500">No categories yet. The owner can add them from their panel.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="space-y-6">
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold text-slate-900">Subscription & Payment</h2>
+      <div class="space-y-3 text-sm">
+        <div class="flex justify-between"><span class="text-slate-500">Payment status</span><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {% if restaurant.payment_status == 'paid' %}bg-emerald-50 text-emerald-700{% elif restaurant.payment_status == 'unpaid' %}bg-amber-50 text-amber-700{% else %}bg-rose-50 text-rose-700{% endif %}">{{ restaurant.get_payment_status_display }}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Start</span><span class="font-medium">{{ restaurant.subscription_start|date:"M d, Y"|default:"-" }}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">End</span><span class="font-medium">{{ restaurant.subscription_end|date:"M d, Y"|default:"-" }}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Restaurant status</span>
+          {% if restaurant.is_active %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{% trans "Inactive" %}</span>{% endif %}
+        </div>
+      </div>
+      <form method="post" action="{% url 'dashboard:restaurant_update_payment' restaurant.pk %}" class="mt-5 space-y-3 border-t border-slate-100 pt-5">
+        {% csrf_token %}
+        <label class="block text-xs font-medium text-slate-500">Update payment status</label>
+        <select name="payment_status" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          <option value="unpaid">Unpaid</option>
+          <option value="paid">Paid</option>
+          <option value="expired">Expired</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition">Update payment</button>
+      </form>
+      <form method="post" action="{% url 'dashboard:restaurant_toggle_active' restaurant.pk %}" class="mt-3">
+        {% csrf_token %}
+        <button type="submit" class="w-full rounded-lg border px-4 py-2 text-sm font-semibold transition {% if restaurant.is_active %}border-rose-200 text-rose-600 hover:bg-rose-50{% else %}border-emerald-200 text-emerald-600 hover:bg-emerald-50{% endif %}">
+          {% if restaurant.is_active %}Deactivate restaurant{% else %}Activate restaurant{% endif %}
+        </button>
+      </form>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold text-slate-900">Owner</h2>
+      {% if profile %}
+      <div class="space-y-2 text-sm">
+        <p class="font-medium text-slate-900">{{ profile.user.get_full_name|default:profile.user.username }}</p>
+        <p class="text-slate-500">{{ profile.user.email|default:profile.user.username }}</p>
+      </div>
+      <a href="{% url 'dashboard:owner_edit' profile.pk %}" class="mt-4 inline-block text-sm font-medium text-brand-600 hover:text-brand-700">Manage owner</a>
+      {% else %}
+      <p class="text-sm text-slate-500">No owner assigned yet.</p>
+      <a href="{% url 'dashboard:owner_create' %}" class="mt-3 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Create" %} owner</a>
+      {% endif %}
+    </div>
+
+    <form method="post" action="{% url 'dashboard:restaurant_delete' restaurant.pk %}" onsubmit="return confirm('Delete this restaurant permanently? This removes its categories, products and owner link.');">
+      {% csrf_token %}
+      <button type="submit" class="w-full rounded-lg border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50 transition">{% trans "Delete" %} restaurant</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

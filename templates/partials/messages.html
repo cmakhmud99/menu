@@ -1,0 +1,13 @@
+{% load i18n %}
+{% if messages %}
+<div class="fixed top-4 right-4 z-50 space-y-2 w-80">
+  {% for message in messages %}
+  <div class="alert rounded-lg px-4 py-3 text-sm shadow-lg {% if message.tags == 'success' %}bg-emerald-600 text-white{% elif message.tags == 'error' %}bg-rose-600 text-white{% elif message.tags == 'warning' %}bg-amber-500 text-white{% else %}bg-slate-800 text-white{% endif %}">
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+<script>
+  setTimeout(() => document.querySelectorAll('.alert').forEach(a => a.remove()), 4000);
+</script>
+{% endif %}

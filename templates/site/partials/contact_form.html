@@ -1,0 +1,13 @@
+{% load i18n %}
+<form method="post" {% if action %}action="{{ action }}"{% endif %} {% if formid %}id="{{ formid }}"{% endif %} class="space-y-4">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% for field in form %}
+  <div>
+    <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-medium text-ink-700">{{ field.label }}{% if field.field.required %} <span class="text-rose-500">*</span>{% endif %}</label>
+    {{ field }}
+    {% if field.errors %}<p class="mt-1 text-xs text-rose-600">{{ field.errors.0 }}</p>{% endif %}
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn-gold w-full rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-md transition">{% trans "Send Message" %}</button>
+</form>
