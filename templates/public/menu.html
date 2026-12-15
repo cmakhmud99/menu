@@ -36,19 +36,27 @@
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .rise { animation: rise .5s cubic-bezier(.22,.61,.36,1) both; }
     .rise-1 { animation-delay: .05s; } .rise-2 { animation-delay: .12s; } .rise-3 { animation-delay: .2s; }
-    .dish-card { transition: transform .3s cubic-bezier(.22,.61,.36,1); }
+    .dish-card { transition: transform .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s cubic-bezier(.22,.61,.36,1); }
     .dish-card:active { transform: scale(.985); }
     @media (hover:hover) {
-      .dish-card:hover .dish-img { transform: scale(1.05); }
-      .dish-card:hover { box-shadow: 0 20px 40px -18px rgb(28 25 23 / .28); }
+      .dish-card:hover .dish-img { transform: scale(1.06); }
     }
     .dish-img { transition: transform .6s cubic-bezier(.22,.61,.36,1); }
     dialog::backdrop { background: rgb(12 10 9 / .72); backdrop-filter: blur(6px); }
-    #dishModal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; }
-    #dishModal[open] { animation: sheet-in .38s cubic-bezier(.22,.61,.36,1); }
+    #dishModal { position: fixed; inset: auto 0 0 0; margin: 0; width: auto; max-width: none; border-radius: 1.5rem 1.5rem 0 0; }
+    #dishModal .modal-panel { max-height: 88vh; }
+    #dishModal[open] { animation: sheet-in .4s cubic-bezier(.22,.61,.36,1); }
     @keyframes sheet-in {
-      from { opacity: 0; transform: translate(-50%, calc(-50% + 28px)) scale(.985); }
-      to { opacity: 1; transform: translate(-50%, -50%); }
+      from { opacity: 0; transform: translateY(48px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (min-width: 640px) {
+      #dishModal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); inset: auto; border-radius: 1.5rem; }
+      #dishModal[open] { animation: modal-in .38s cubic-bezier(.22,.61,.36,1); }
+      @keyframes modal-in {
+        from { opacity: 0; transform: translate(-50%, calc(-50% + 28px)) scale(.985); }
+        to { opacity: 1; transform: translate(-50%, -50%); }
+      }
     }
     .skel { position: relative; overflow: hidden; background: #e7ebeb; }
     .skel::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); animation: shimmer 1.4s infinite; }
@@ -82,31 +90,31 @@
       <p class="rise rise-2 mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/85" style="text-shadow: 0 1px 12px rgb(0 0 0 / .3);">{{ restaurant.description }}</p>
       {% endif %}
 
-      <p class="rise rise-2 mt-5 text-xs font-medium uppercase tracking-[0.25em] text-gold-400 leaf-divider" style="letter-spacing:.25em;">Our Menu</p>
+      <p class="rise rise-2 mt-5 text-xs font-medium uppercase tracking-[0.25em] text-brand-400 leaf-divider" style="letter-spacing:.25em;">{% trans "Our Menu" %}</p>
 
       {% if restaurant.address or restaurant.phone or restaurant.email %}
       <div class="rise rise-3 mx-auto mt-7 max-w-md space-y-2.5 rounded-2xl bg-white/10 px-5 py-4 text-left text-[13px] leading-relaxed text-white/90 ring-1 ring-white/15 backdrop-blur-md">
         {% if restaurant.address %}
         <a href="{{ maps_url }}" target="_blank" rel="noopener" class="flex items-start gap-3 transition hover:text-white">
-          <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>{{ restaurant.address }}</span>
         </a>
         {% endif %}
         {% if restaurant.phone %}
         <a href="tel:{{ restaurant.phone }}" class="flex items-center gap-3 transition hover:text-white">
-          <svg class="h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <svg class="h-4 w-4 flex-shrink-0 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
           <span>{{ restaurant.phone }}</span>
         </a>
         {% endif %}
         {% if restaurant.email %}
         <a href="mailto:{{ restaurant.email }}" class="flex items-center gap-3 transition hover:text-white">
-          <svg class="h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <svg class="h-4 w-4 flex-shrink-0 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           <span>{{ restaurant.email }}</span>
         </a>
         {% endif %}
         {% if restaurant.opening_hours %}
         <div class="flex items-start gap-3">
-          <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <div><span class="block text-[11px] font-semibold uppercase tracking-wider text-white/60">{% trans "Opening Hours" %}</span>{{ restaurant.opening_hours }}</div>
         </div>
         {% endif %}
@@ -135,7 +143,7 @@
 
       {% if restaurant.address %}
       <a href="{{ maps_url }}" target="_blank" rel="noopener" class="rise rise-3 mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink-900 shadow-lg transition hover:bg-cream-100">
-        <svg class="h-4 w-4 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <svg class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         {% trans "Show on Map" %}
       </a>
       {% endif %}
@@ -146,7 +154,7 @@
       <div class="flex items-center gap-2 pt-3">
         <div class="relative flex-1">
           <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input id="menuSearch" type="search" placeholder="{% trans 'Search dishes…' %}" class="w-full rounded-full border border-cream-200 bg-white py-2.5 pl-10 pr-4 text-sm text-ink-800 placeholder-ink-400 outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20">
+          <input id="menuSearch" type="search" placeholder="{% trans 'Search dishes…' %}" class="w-full rounded-full border border-cream-200 bg-white py-2.5 pl-10 pr-4 text-sm text-ink-800 placeholder-ink-400 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20">
         </div>
         <div class="flex-shrink-0 text-ink-800" style="color:#172A2B;">
           {% include "site/partials/lang_switcher.html" %}
@@ -155,9 +163,9 @@
       <div class="flex items-center">
         <div id="catscroll" class="no-scrollbar flex flex-1 gap-2 overflow-x-auto py-3">
           {% if categories %}
-          <button data-cat="all" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if not active_category %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{% trans "All" %}</button>
+          <button data-cat="all" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium ring-1 ring-cream-200 bg-white transition-all duration-200 {% if not active_category %}bg-brand-600 text-white ring-brand-600 shadow-sm{% else %}text-ink-600 hover:bg-cream-100{% endif %}">{% trans "All" %}</button>
           {% for category in categories %}
-          <button data-cat="{{ category.pk }}" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 {% if active_category == category.pk|stringformat:'s' %}bg-ink-900 text-cream-50 shadow-sm{% else %}bg-cream-100 text-ink-600 hover:bg-cream-200{% endif %}">{{ category.display_name }}</button>
+          <button data-cat="{{ category.pk }}" class="cat-btn flex-shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium ring-1 ring-cream-200 bg-white transition-all duration-200 {% if active_category == category.pk|stringformat:'s' %}bg-brand-600 text-white ring-brand-600 shadow-sm{% else %}text-ink-600 hover:bg-cream-100{% endif %}">{{ category.display_name }}</button>
           {% endfor %}
           {% endif %}
         </div>
@@ -173,9 +181,9 @@
           <section id="cat-{{ category.pk }}" data-section="{{ category.pk }}" class="cat-section scroll-mt-24 pt-9">
             <div class="mb-5 text-center">
               <h2 class="text-2xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;">{{ category.display_name }}</h2>
-              <div class="mx-auto mt-2.5 h-px w-10 bg-gold-400"></div>
+              <div class="mx-auto mt-2.5 h-px w-10 bg-brand-400"></div>
             </div>
-            <div class="space-y-4">
+            <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4">
               {% for item in category.items.all %}
                 {% if item.is_available %}
                   {% include "public/partials/dish_card.html" with item=item %}
@@ -187,7 +195,7 @@
         {% endfor %}
       {% else %}
         <section class="pt-9">
-          <div class="space-y-4">
+          <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4">
             {% for item in items %}
               {% if item.is_available %}
                 {% include "public/partials/dish_card.html" with item=item %}
@@ -220,20 +228,20 @@
   </footer>
 
   <!-- ===== Product detail modal ===== -->
-  <dialog id="dishModal" class="w-[calc(100%-2rem)] max-w-lg overflow-visible rounded-3xl bg-cream-50 p-0 shadow-2xl outline-none">
-    <div class="relative max-h-[85vh] overflow-y-auto overscroll-contain rounded-3xl">
+  <dialog id="dishModal" class="w-full max-w-lg overflow-visible rounded-3xl bg-cream-50 p-0 shadow-2xl outline-none sm:w-[calc(100%-2rem)]">
+    <div class="modal-panel relative max-h-[85vh] overflow-y-auto overscroll-contain rounded-3xl">
       <button id="dishClose" aria-label="Close" class="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ink-900/50 text-white backdrop-blur-sm transition hover:bg-ink-900/70">
         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
+      <span id="dragHandle" class="absolute left-1/2 top-2 z-10 hidden h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/70 sm:hidden"></span>
       <img id="dishImg" alt="" class="hidden aspect-[4/3] w-full object-cover">
       <div class="p-6">
-        <div id="dishSkelTags" class="hidden gap-2"><span class="skel h-6 w-20 rounded-full"></span></div>
-        <span id="dishCat" class="hidden rounded-full bg-cream-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-600"></span>
+        <span id="dishCat" class="hidden rounded-full bg-cream-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-600"></span>
         <h3 id="dishName" class="mt-3 text-2xl text-ink-900" style="font-family: Fraunces, serif; font-weight: 500;"></h3>
         <p id="dishDesc" class="mt-3 text-[15px] leading-relaxed text-ink-600"></p>
         <div class="mt-5 flex items-baseline justify-between border-t border-cream-200 pt-4">
           <span class="text-xs font-medium uppercase tracking-widest text-ink-400">{% trans "Price" %}</span>
-          <span id="dishPrice" class="text-2xl font-semibold text-gold-600" style="font-family: Fraunces, serif;"></span>
+          <span id="dishPrice" class="text-2xl font-semibold text-brand-600" style="font-family: Fraunces, serif;"></span>
         </div>
       </div>
     </div>
@@ -254,11 +262,13 @@
       function setActive(id) {
         btns.forEach(function (b) {
           var on = b.dataset.cat === id;
-          b.classList.toggle('bg-ink-900', on);
-          b.classList.toggle('text-cream-50', on);
+          b.classList.toggle('bg-brand-600', on);
+          b.classList.toggle('text-white', on);
           b.classList.toggle('shadow-sm', on);
-          b.classList.toggle('bg-cream-100', !on);
+          b.classList.toggle('bg-white', !on);
           b.classList.toggle('text-ink-600', !on);
+          b.classList.toggle('ring-1', !on);
+          b.classList.toggle('ring-cream-200', !on);
           if (on) {
             var bRect = b.getBoundingClientRect();
             var sRect = scroller.getBoundingClientRect();
