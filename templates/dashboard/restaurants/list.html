@@ -1,36 +1,33 @@
 {% extends "dashboard/admin_nav.html" %}
 {% load i18n %}
-{% block title %}{% trans "Restaurants" %} — {% trans "Super Admin" %}{% endblock %}
+{% block title %}Restaurants — Super Admin{% endblock %}
 {% block page_title %}{% trans "Restaurants" %}{% endblock %}
 {% block header_actions %}
-<a href="{% url 'dashboard:restaurant_create' %}" class="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">+ {% trans "Add Restaurant" %}</a>
+<a href="{% url 'dashboard:restaurant_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ {% trans "Add Restaurant" %}</a>
 {% endblock %}
 {% block content %}
-<div class="overflow-hidden rounded-2xl border border-cream-200 bg-white shadow-sm">
-  <form method="get" class="flex flex-wrap items-center gap-3 border-b border-cream-200 p-4">
-    <div class="relative min-w-0 flex-1">
-      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-      <input type="text" name="q" value="{{ search }}" placeholder="{% trans 'Search by name, slug or email…' %}" class="w-full rounded-xl border border-cream-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20">
-    </div>
-    <select name="status" class="rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20">
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+  <form method="get" class="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+    <input type="text" name="q" value="{{ search }}" placeholder="{% trans 'Search by name, slug or email…' %}" class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
+    <select name="status" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
       <option value="">{% trans "All statuses" %}</option>
       <option value="active" {% if status == 'active' %}selected{% endif %}>{% trans "Active" %}</option>
       <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>{% trans "Inactive" %}</option>
     </select>
-    <select name="payment" class="rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20">
+    <select name="payment" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
       <option value="">{% trans "All payment states" %}</option>
       {% for value, label in payment_choices %}
       <option value="{{ value }}" {% if payment == value %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
-    <button type="submit" class="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Filter" %}</button>
-    <a href="{% url 'dashboard:restaurant_list' %}" class="rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-cream-100">{% trans "Reset" %}</a>
+    <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Filter" %}</button>
+    <a href="{% url 'dashboard:restaurant_list' %}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition">{% trans "Reset" %}</a>
   </form>
 
   {% if restaurants %}
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm">
-      <thead class="bg-cream-50/60 text-xs uppercase tracking-wider text-ink-500">
+      <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
         <tr>
           <th class="px-6 py-3 font-medium">{% trans "Restaurant" %}</th>
           <th class="px-6 py-3 font-medium">{% trans "Owner" %}</th>
@@ -40,28 +37,28 @@
           <th class="px-6 py-3 font-medium text-right">{% trans "Actions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-cream-200">
+      <tbody class="divide-y divide-slate-100">
         {% for restaurant in restaurants %}
-        <tr class="transition hover:bg-cream-50/60">
+        <tr class="hover:bg-slate-50 transition">
           <td class="px-6 py-4">
             <a href="{% url 'dashboard:restaurant_detail' restaurant.pk %}" class="flex items-center gap-3">
-              {% if restaurant.logo %}<img src="{{ restaurant.logo.url }}" class="h-9 w-9 rounded-lg object-cover" alt="">{% else %}<div class="flex h-9 w-9 items-center justify-center rounded-lg bg-cream-100 text-sm font-semibold text-ink-500">{{ restaurant.name|slice:":1" }}</div>{% endif %}
+              {% if restaurant.logo %}<img src="{{ restaurant.logo.url }}" class="h-9 w-9 rounded-lg object-cover" alt="">{% else %}<div class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-sm font-semibold text-slate-500">{{ restaurant.name|slice:":1" }}</div>{% endif %}
               <div>
-                <p class="font-medium text-ink-900">{{ restaurant.name }}</p>
-                <p class="text-xs text-ink-500">/menu/{{ restaurant.slug }}/</p>
+                <p class="font-medium text-slate-900">{{ restaurant.name }}</p>
+                <p class="text-xs text-slate-500">/menu/{{ restaurant.slug }}/</p>
               </div>
             </a>
           </td>
-          <td class="px-6 py-4 text-ink-600">{{ restaurant.profiles.first.user.username|default:"-" }}</td>
-          <td class="px-6 py-4 text-ink-600">{{ restaurant.item_count }} / {{ restaurant.category_count }}</td>
+          <td class="px-6 py-4 text-slate-600">{{ restaurant.profiles.first.user.username|default:"-" }}</td>
+          <td class="px-6 py-4 text-slate-600">{{ restaurant.item_count }} / {{ restaurant.category_count }}</td>
           <td class="px-6 py-4">
-            <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold {% if restaurant.payment_status == 'paid' %}bg-emerald-50 text-emerald-700{% elif restaurant.payment_status == 'unpaid' %}bg-amber-50 text-amber-700{% else %}bg-rose-50 text-rose-700{% endif %}">{{ restaurant.get_payment_status_display }}</span>
+            <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {% if restaurant.payment_status == 'paid' %}bg-emerald-50 text-emerald-700{% elif restaurant.payment_status == 'unpaid' %}bg-amber-50 text-amber-700{% else %}bg-rose-50 text-rose-700{% endif %}">{{ restaurant.get_payment_status_display }}</span>
           </td>
           <td class="px-6 py-4">
-            {% if restaurant.is_active %}<span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700">{% trans "Inactive" %}</span>{% endif %}
+            {% if restaurant.is_active %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{% trans "Inactive" %}</span>{% endif %}
           </td>
           <td class="px-6 py-4 text-right">
-            <a href="{% url 'dashboard:restaurant_edit' restaurant.pk %}" class="text-sm font-medium text-brand-600 transition hover:text-brand-700">{% trans "Edit" %}</a>
+            <a href="{% url 'dashboard:restaurant_edit' restaurant.pk %}" class="text-sm font-medium text-brand-600 hover:text-brand-700">{% trans "Edit" %}</a>
           </td>
         </tr>
         {% endfor %}
@@ -69,11 +66,9 @@
     </table>
   </div>
   {% else %}
-  <div class="py-12 text-center">
-    <svg class="mx-auto h-12 w-12 text-cream-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9 9 9 0 00-9-9 9 9 0 00-9 9 9 9 0 009 9zm0 0V8.25m0 0L9 11.25m3-3l3 3"/></svg>
-    <p class="mt-3 text-sm font-semibold text-ink-900">{% trans "No restaurants found" %}</p>
-    <p class="mt-1 text-sm text-ink-500">{% trans "No restaurants match your filters." %}</p>
-    <a href="{% url 'dashboard:restaurant_create' %}" class="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Add Restaurant" %}</a>
+  <div class="px-6 py-12 text-center">
+    <p class="text-sm text-slate-500">{% trans "No restaurants match your filters." %}</p>
+    <a href="{% url 'dashboard:restaurant_create' %}" class="mt-3 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Add Restaurant" %}</a>
   </div>
   {% endif %}
 </div>

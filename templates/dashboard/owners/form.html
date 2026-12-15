@@ -1,48 +1,48 @@
 {% extends "dashboard/admin_nav.html" %}
 {% load i18n %}
-{% block title %}{{ title }} — {% trans "Super Admin" %}{% endblock %}
+{% block title %}{{ title }} — Super Admin{% endblock %}
 {% block page_title %}{{ title }}{% endblock %}
 {% block content %}
 <div class="mx-auto max-w-2xl space-y-6">
-  <div class="rounded-2xl border border-cream-200 bg-white p-6 shadow-sm">
-    <h2 class="mb-5 text-sm font-semibold text-ink-900">{% trans "Account details" %}</h2>
+  <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="mb-5 text-sm font-semibold text-slate-900">Account details</h2>
     <form method="post" class="space-y-5">
       {% csrf_token %}
-      {% if form.non_field_errors %}<div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ form.non_field_errors.0 }}</div>{% endif %}
+      {% if form.non_field_errors %}<div class="rounded-lg bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700">{{ form.non_field_errors.0 }}</div>{% endif %}
       <div class="grid gap-5 sm:grid-cols-2">
         {% for field in form %}
         <div class="{% if field.name == 'restaurant' or field.name == 'username' or field.name == 'password' %}sm:col-span-2{% endif %}">
-          <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-medium text-ink-700">{{ field.label }}{% if field.field.required and not field.name == 'password' %} <span class="text-rose-500">*</span>{% endif %}</label>
+          <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-medium text-slate-700">{{ field.label }}{% if field.field.required and not field.name == 'password' %} <span class="text-rose-500">*</span>{% endif %}</label>
           {{ field }}
-          {% if field.help_text %}<p class="mt-1 text-xs text-ink-400">{{ field.help_text }}</p>{% endif %}
+          {% if field.help_text %}<p class="mt-1 text-xs text-slate-400">{{ field.help_text }}</p>{% endif %}
           {% if field.errors %}<p class="mt-1 text-xs text-rose-600">{{ field.errors.0 }}</p>{% endif %}
         </div>
         {% endfor %}
       </div>
-      <div class="flex gap-3 border-t border-cream-200 pt-5">
-        <button type="submit" class="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Save" %}</button>
-        <a href="{% url 'dashboard:owner_list' %}" class="rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-cream-100">{% trans "Cancel" %}</a>
+      <div class="flex gap-3 border-t border-slate-200 pt-5">
+        <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Save" %}</button>
+        <a href="{% url 'dashboard:owner_list' %}" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">{% trans "Cancel" %}</a>
       </div>
     </form>
   </div>
 
   {% if editing %}
-  <div class="rounded-2xl border border-cream-200 bg-white p-6 shadow-sm">
-    <h2 class="mb-4 text-sm font-semibold text-ink-900">{% trans "Reset password" %}</h2>
+  <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="mb-4 text-sm font-semibold text-slate-900">Reset password</h2>
     <form method="post" action="{% url 'dashboard:owner_reset_password' profile.pk %}" class="flex flex-wrap items-end gap-3">
       {% csrf_token %}
-      <div class="min-w-48 flex-1">
-        <label for="new_password" class="mb-1.5 block text-sm font-medium text-ink-700">{% trans "New password" %}</label>
-        <input id="new_password" type="password" name="password" required minlength="8" class="w-full rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20">
+      <div class="flex-1 min-w-48">
+        <label class="mb-1.5 block text-sm font-medium text-slate-700">New password</label>
+        <input type="password" name="password" required minlength="8" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
       </div>
-      <button type="submit" class="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Reset password" %}</button>
+      <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition">Reset password</button>
     </form>
   </div>
 
   <form method="post" action="{% url 'dashboard:owner_toggle_active' profile.pk %}">
     {% csrf_token %}
-    <button type="submit" class="w-full rounded-xl border px-4 py-2.5 text-sm font-semibold transition {% if instance.is_active_owner %}border-rose-200 bg-white text-rose-600 hover:bg-rose-50{% else %}border-emerald-200 bg-white text-emerald-600 hover:bg-emerald-50{% endif %}">
-      {% if instance.is_active_owner %}{% trans "Deactivate owner account" %}{% else %}{% trans "Activate owner account" %}{% endif %}
+    <button type="submit" class="w-full rounded-lg border px-4 py-2.5 text-sm font-semibold transition {% if instance.is_active_owner %}border-rose-200 bg-white text-rose-600 hover:bg-rose-50{% else %}border-emerald-200 bg-white text-emerald-600 hover:bg-emerald-50{% endif %}">
+      {% if instance.is_active_owner %}Deactivate owner account{% else %}Activate owner account{% endif %}
     </button>
   </form>
   {% endif %}

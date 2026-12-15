@@ -4,21 +4,21 @@
 {% block page_title %}{% trans "QR Code" %}{% endblock %}
 {% block content %}
 <div class="mx-auto max-w-lg">
-  <div class="rounded-3xl border border-cream-200 bg-white p-8 text-center shadow-sm ring-1 ring-cream-200">
-    <h2 class="text-sm font-semibold text-ink-900">{% trans "Your public menu QR code" %}</h2>
-    <p class="mt-1 text-sm text-ink-500">{% trans "Customers scan this code to open your menu." %}</p>
-    <div class="mx-auto mt-6 w-fit rounded-3xl bg-white p-6 shadow-sm ring-1 ring-cream-200">
+  <div class="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <h2 class="text-sm font-semibold text-slate-900">{% trans "Your public menu QR code" %}</h2>
+    <p class="mt-1 text-sm text-slate-500">{% trans "Customers scan this code to open your menu." %}</p>
+    <div class="mx-auto mt-6 w-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <img src="{{ qr_data_uri }}" alt="QR code for {{ restaurant.name }}" class="h-56 w-56">
     </div>
-    <div class="mt-6 rounded-2xl bg-cream-50/60 px-4 py-3 text-left">
-      <p class="text-xs font-medium uppercase tracking-wide text-ink-500">{% trans "Public menu URL" %}</p>
-      <a href="{{ menu_url }}" target="_blank" class="mt-1 block break-all text-sm font-medium text-brand-600 transition hover:text-brand-700">{{ menu_url }}</a>
+    <div class="mt-6 rounded-lg bg-slate-50 px-4 py-3 text-left">
+      <p class="text-xs font-medium text-slate-500">{% trans "Public menu URL" %}</p>
+      <a href="{{ menu_url }}" target="_blank" class="mt-1 block break-all text-sm font-medium text-brand-600 hover:text-brand-700">{{ menu_url }}</a>
     </div>
     <div class="mt-6 flex gap-3">
-      <a href="{% url 'owner:qr_download' %}" download class="flex-1 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Download PNG" %}</a>
-      <a href="{{ menu_url }}" target="_blank" class="flex-1 rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-cream-100">{% trans "Preview menu" %}</a>
+      <a href="{% url 'owner:qr_download' %}" download class="flex-1 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Download PNG" %}</a>
+      <a href="{{ menu_url }}" target="_blank" class="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">{% trans "Preview menu" %}</a>
     </div>
-    <p class="mt-4 text-xs text-ink-500">{% trans "Print this QR code and place it on tables, receipts or flyers." %}</p>
+    <p class="mt-4 text-xs text-slate-400">{% trans "Print this QR code and place it on tables, receipts or flyers." %}</p>
   </div>
 </div>
 {% endblock %}

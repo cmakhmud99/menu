@@ -1,30 +1,27 @@
 {% extends "dashboard/admin_nav.html" %}
 {% load i18n %}
-{% block title %}{% trans "Restaurant Owners" %} — {% trans "Super Admin" %}{% endblock %}
+{% block title %}Owners — Super Admin{% endblock %}
 {% block page_title %}{% trans "Restaurant Owners" %}{% endblock %}
 {% block header_actions %}
-<a href="{% url 'dashboard:owner_create' %}" class="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">+ {% trans "Add Owner" %}</a>
+<a href="{% url 'dashboard:owner_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">+ {% trans "Add Owner" %}</a>
 {% endblock %}
 {% block content %}
-<div class="overflow-hidden rounded-2xl border border-cream-200 bg-white shadow-sm">
-  <form method="get" class="flex flex-wrap items-center gap-3 border-b border-cream-200 p-4">
-    <div class="relative min-w-0 flex-1">
-      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-      <input type="text" name="q" value="{{ search }}" placeholder="{% trans 'Search by username, email or restaurant…' %}" class="w-full rounded-xl border border-cream-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20">
-    </div>
-    <select name="status" class="rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/20">
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+  <form method="get" class="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+    <input type="text" name="q" value="{{ search }}" placeholder="{% trans 'Search by username, email or restaurant…' %}" class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
+    <select name="status" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
       <option value="">{% trans "All owners" %}</option>
       <option value="active" {% if status == 'active' %}selected{% endif %}>{% trans "Active" %}</option>
       <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>{% trans "Inactive" %}</option>
     </select>
-    <button type="submit" class="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Filter" %}</button>
-    <a href="{% url 'dashboard:owner_list' %}" class="rounded-xl border border-cream-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-cream-100">{% trans "Reset" %}</a>
+    <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Filter" %}</button>
+    <a href="{% url 'dashboard:owner_list' %}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition">{% trans "Reset" %}</a>
   </form>
 
   {% if profiles %}
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm">
-      <thead class="bg-cream-50/60 text-xs uppercase tracking-wider text-ink-500">
+      <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
         <tr>
           <th class="px-6 py-3 font-medium">{% trans "Owner" %}</th>
           <th class="px-6 py-3 font-medium">{% trans "Restaurant" %}</th>
@@ -33,20 +30,20 @@
           <th class="px-6 py-3 font-medium text-right">{% trans "Actions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-cream-200">
+      <tbody class="divide-y divide-slate-100">
         {% for profile in profiles %}
-        <tr class="transition hover:bg-cream-50/60">
+        <tr class="hover:bg-slate-50 transition">
           <td class="px-6 py-4">
-            <a href="{% url 'dashboard:owner_edit' profile.pk %}" class="font-medium text-ink-900 transition hover:text-brand-600">{{ profile.user.get_full_name|default:profile.user.username }}</a>
-            <p class="text-xs text-ink-500">{{ profile.user.email|default:profile.user.username }}</p>
+            <a href="{% url 'dashboard:owner_edit' profile.pk %}" class="font-medium text-slate-900 hover:text-brand-600">{{ profile.user.get_full_name|default:profile.user.username }}</a>
+            <p class="text-xs text-slate-500">{{ profile.user.email|default:profile.user.username }}</p>
           </td>
-          <td class="px-6 py-4 text-ink-600">{{ profile.restaurant.name }}</td>
+          <td class="px-6 py-4 text-slate-600">{{ profile.restaurant.name }}</td>
           <td class="px-6 py-4">
-            {% if profile.is_active_owner %}<span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700">{% trans "Inactive" %}</span>{% endif %}
+            {% if profile.is_active_owner %}<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{% trans "Active" %}</span>{% else %}<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">{% trans "Inactive" %}</span>{% endif %}
           </td>
-          <td class="px-6 py-4 text-ink-500">{{ profile.created_at|date:"M d, Y" }}</td>
+          <td class="px-6 py-4 text-slate-500">{{ profile.created_at|date:"M d, Y" }}</td>
           <td class="px-6 py-4 text-right">
-            <a href="{% url 'dashboard:owner_edit' profile.pk %}" class="text-sm font-medium text-brand-600 transition hover:text-brand-700">{% trans "Edit" %}</a>
+            <a href="{% url 'dashboard:owner_edit' profile.pk %}" class="text-sm font-medium text-brand-600 hover:text-brand-700">{% trans "Edit" %}</a>
           </td>
         </tr>
         {% endfor %}
@@ -54,11 +51,9 @@
     </table>
   </div>
   {% else %}
-  <div class="py-12 text-center">
-    <svg class="mx-auto h-12 w-12 text-cream-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
-    <p class="mt-3 text-sm font-semibold text-ink-900">{% trans "No owners found" %}</p>
-    <p class="mt-1 text-sm text-ink-500">{% trans "Get started by adding your first owner." %}</p>
-    <a href="{% url 'dashboard:owner_create' %}" class="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Add Owner" %}</a>
+  <div class="px-6 py-12 text-center">
+    <p class="text-sm text-slate-500">{% trans "No owners found." %}</p>
+    <a href="{% url 'dashboard:owner_create' %}" class="mt-3 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">{% trans "Add Owner" %}</a>
   </div>
   {% endif %}
 </div>

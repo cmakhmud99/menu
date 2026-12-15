@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% trans "Server error" %}{% endblock %}
+{% block title %}Server error{% endblock %}
 {% block content %}
-<div class="flex min-h-screen items-center justify-center bg-cream-50 px-4">
+<div class="min-h-screen flex items-center justify-center px-4">
   <div class="text-center">
-    <p class="text-7xl font-bold tracking-tight text-brand-600">500</p>
-    <h1 class="mt-4 text-xl font-bold text-ink-900">{% trans "Something went wrong" %}</h1>
-    <p class="mt-2 text-sm text-ink-500">{% trans "An unexpected error occurred. Please try again." %}</p>
-    <a href="/" class="mt-6 inline-block rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Back to dashboard" %}</a>
+    <p class="text-6xl font-bold text-slate-300">500</p>
+    <h1 class="mt-4 text-xl font-bold text-slate-900">Something went wrong</h1>
+    <p class="mt-2 text-sm text-slate-500">An unexpected error occurred. Please try again.</p>
+    <a href="/" class="mt-6 inline-block rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">Go home</a>
   </div>
 </div>
 {% endblock %}

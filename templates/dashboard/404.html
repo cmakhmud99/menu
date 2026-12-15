@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% trans "Page not found" %}{% endblock %}
+{% block title %}Page not found{% endblock %}
 {% block content %}
-<div class="flex min-h-screen items-center justify-center bg-cream-50 px-4">
+<div class="min-h-screen flex items-center justify-center px-4">
   <div class="text-center">
-    <p class="text-7xl font-bold tracking-tight text-brand-600">404</p>
-    <h1 class="mt-4 text-xl font-bold text-ink-900">{% trans "Page not found" %}</h1>
-    <p class="mt-2 text-sm text-ink-500">{% trans "The page you are looking for does not exist or is no longer available." %}</p>
-    <a href="/" class="mt-6 inline-block rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">{% trans "Back to dashboard" %}</a>
+    <p class="text-6xl font-bold text-slate-300">404</p>
+    <h1 class="mt-4 text-xl font-bold text-slate-900">Page not found</h1>
+    <p class="mt-2 text-sm text-slate-500">The page you are looking for does not exist or is no longer available.</p>
+    <a href="/" class="mt-6 inline-block rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition">Go home</a>
   </div>
 </div>
 {% endblock %}
